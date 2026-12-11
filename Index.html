@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARCH20570 Heritage Exam Quiz</title>
+<style>
+:root{--bg:#f4efe6;--card:#fffdf9;--ink:#1d2a26;--muted:#6f7470;--line:#e7dfd2;--accent:#1f5c4a;--accent2:#e3efe9;--gold:#c8963e;--good:#1d7a4a;--goodbg:#e4f5eb;--bad:#c0392b;--badbg:#fdecea;--warn:#a56a00;--warnbg:#fff3d6;--shadow:0 1px 2px rgba(29,42,38,.06),0 8px 24px rgba(29,42,38,.08)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);line-height:1.55;min-height:100vh;
+ background:radial-gradient(1200px 500px at 10% -10%,#e2ece4 0,transparent 60%),radial-gradient(900px 500px at 110% 10%,#f3e3c9 0,transparent 55%),var(--bg)}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 70px}
+h1,h2,.serif{font-family:Georgia,"Iowan Old Style","Times New Roman",serif}
+h1{font-size:2.1rem;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:1.25rem;margin:0 0 14px}
+.sub{margin:0;opacity:.9;max-width:560px}
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:30px 28px;margin-bottom:20px;color:#fff;
+ background:linear-gradient(135deg,#173f34 0%,#1f5c4a 55%,#2d7660 100%);box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:38px solid rgba(200,150,62,.25)}
+.hero:before{content:"🏛";position:absolute;right:34px;bottom:14px;font-size:3.6rem;opacity:.25}
+.eyebrow{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);background:rgba(255,255,255,.1);padding:4px 10px;border-radius:99px;margin-bottom:10px}
+.stats{display:flex;gap:18px;margin-top:16px;flex-wrap:wrap}
+.stats div{font-size:.85rem;opacity:.85}.stats b{display:block;font-size:1.4rem;font-family:Georgia,serif;color:#fff;opacity:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:12px}
+.lec{position:relative;display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:transform .15s,box-shadow .15s,border-color .15s}
+.lec:hover{transform:translateY(-2px);border-color:var(--c,var(--accent));box-shadow:0 10px 22px rgba(29,42,38,.1)}
+.lec .num{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--c,var(--accent));font-family:Georgia,serif}
+.lec b{display:block;font-size:.93rem;line-height:1.3;margin-bottom:3px}
+.lec small{color:var(--muted)}
+.lec .best{display:inline-block;margin-left:6px;font-size:.7rem;color:var(--accent);background:var(--accent2);font-weight:700;padding:1px 7px;border-radius:99px}
+.big{display:block;width:100%;padding:16px;border-radius:14px;border:none;background:linear-gradient(135deg,var(--gold),#b07c28);color:#fff;font:inherit;font-size:1.08rem;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(176,124,40,.35);transition:transform .15s}
+.big:hover{transform:translateY(-1px)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select,input[type=text]{font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;outline:none;transition:border-color .15s}
+select:focus,input[type=text]:focus{border-color:var(--accent)}
+label.chk{display:flex;gap:10px;align-items:center;font-size:.93rem;cursor:pointer}
+label.chk input{width:18px;height:18px;accent-color:var(--accent)}
+.btn{font:inherit;padding:10px 18px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-weight:600;transition:all .15s}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.12)}
+.btn:disabled{opacity:.5;cursor:default}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:.92rem;color:var(--muted);font-weight:600}
+.bar{height:10px;background:#e6ded1;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--accent),#3a8f74,var(--gold));border-radius:99px;transition:width .4s ease}
+#qCard{padding:28px;animation:rise .3s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--accent2);color:var(--accent);margin-right:6px}
+.tag.again{background:var(--warnbg);color:var(--warn)}
+.tag.lt{background:#f1ebe0;color:#8a6a33}
+.q{font-family:Georgia,serif;font-size:1.32rem;font-weight:600;line-height:1.45;margin:16px 0 20px}
+.blank{display:inline-block;min-width:100px;border-bottom:3px dashed var(--gold);margin:0 4px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;margin-bottom:10px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font:inherit;font-size:1rem;cursor:pointer;transition:all .15s}
+.opt:hover:not(:disabled){border-color:var(--accent);background:#f7fbf9;transform:translateX(3px)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#f1ece3;color:var(--muted);font-weight:800;font-size:.85rem;transition:all .15s}
+.opt.good{border-color:var(--good);background:var(--goodbg);animation:pop .35s ease}
+.opt.good .k{background:var(--good);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg);animation:shake .35s ease}
+.opt.bad .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}.opt:disabled:not(.good):not(.bad){opacity:.55}.opt.good{font-weight:600}
+@keyframes pop{50%{transform:scale(1.02)}}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.fb{border-radius:14px;padding:16px 18px;margin-top:16px;animation:rise .25s ease}
+.fb.good{background:var(--goodbg);border:1px solid #bfe3cd}
+.fb.bad{background:var(--badbg);border:1px solid #f2c6c0}
+.fb .head{font-weight:800;font-size:1.05rem;margin-bottom:4px}
+.fb.good .head{color:var(--good)}.fb.bad .head{color:var(--bad)}
+.fb .ans{margin:6px 0}
+.fb .ex{background:rgba(255,255,255,.7);border-radius:10px;padding:10px 12px;margin-top:8px;border-left:4px solid var(--gold)}
+.fill{display:flex;gap:10px}
+.fill input{flex:1;font-size:1.08rem}
+.hint{color:var(--muted);font-size:.88rem;margin-top:10px}
+.hint a{color:var(--accent);font-weight:600}
+.ring{--p:0;width:170px;height:170px;border-radius:50%;margin:6px auto 14px;display:grid;place-items:center;
+ background:conic-gradient(var(--rc,var(--accent)) calc(var(--p)*1%),#ece5d9 0);transition:--p 1s}
+.ring>div{width:136px;height:136px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center}
+.score{font-family:Georgia,serif;font-size:2.6rem;font-weight:800;line-height:1;color:var(--ink)}
+.score small{display:block;font-size:.85rem;color:var(--muted);font-family:"Segoe UI",sans-serif;font-weight:600;margin-top:4px}
+.resultsHero{text-align:center;background:linear-gradient(180deg,#fffdf9,#f8f2e7)}
+.rev{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:#fff}
+.rev.ok{border-left:6px solid var(--good)}
+.rev.no{border-left:6px solid var(--bad)}
+.rev .rq{font-weight:600;margin-bottom:8px}
+.rev .ya,.rev .ca{display:inline-block;font-size:.88rem;padding:3px 10px;border-radius:99px;margin:0 6px 6px 0}
+.rev .ya.no{color:var(--bad);background:var(--badbg);text-decoration:line-through}
+.rev .ya.ok{color:var(--good);background:var(--goodbg)}
+.rev .ca{color:var(--good);background:var(--goodbg);font-weight:700}
+.rev .rx{font-size:.88rem;color:var(--muted);margin-top:4px}
+.filters{display:flex;gap:8px;margin:4px 0 16px;flex-wrap:wrap}
+.filters .btn{padding:7px 14px;font-size:.9rem;border-radius:99px}
+.filters .btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.msg{font-size:1.05rem;margin:4px 0 18px;color:var(--muted)}
+kbd{font-size:.75rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:#fff}
+.hidden{display:none}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:fall linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(max-width:560px){h1{font-size:1.6rem}.q{font-size:1.15rem}#qCard{padding:20px}.hero:before{display:none}}
+.why{background:rgba(255,255,255,.75);border-radius:10px;padding:10px 12px;margin-top:10px;border-left:4px solid var(--gold)}
+.why.bad{border-left-color:var(--bad)}.why.good{border-left-color:var(--good)}
+.why .lbl{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px;color:var(--muted)}
+.why.bad .lbl{color:var(--bad)}.why.good .lbl{color:var(--good)}
+.others{margin-top:10px;font-size:.92rem}.others summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.others ul{margin:8px 0 0;padding-left:18px}.others li{margin-bottom:5px}
+.rev .rx{margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HOME -->
+<div id="home">
+  <div class="hero">
+    <span class="eyebrow">ARCH20570 · Exam revision</span>
+    <h1>Heritage Quiz</h1>
+    <p class="sub">Multiple choice, fill-in-the-blank and true/false, built from your cheat sheets. Every answer shows the key fact so it sticks.</p>
+    <div class="stats"><div><b id="stQ">–</b>questions</div><div><b>14</b>topics</div><div><b>3</b>question types</div></div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Everything (all notes)</h2>
+    <div class="row" style="margin-bottom:12px">
+      <select id="allCount">
+        <option value="25">25 random questions</option>
+        <option value="50" selected>50 random questions</option>
+        <option value="100">100 random questions</option>
+        <option value="9999">Every question</option>
+      </select>
+    </div>
+    <button class="big" onclick="startAll()">Start mixed quiz</button>
+  </div>
+
+  <div class="card">
+    <h2>📚 By lecture</h2>
+    <div class="grid" id="lecGrid"></div>
+  </div>
+
+  <div class="card">
+    <label class="chk"><input type="checkbox" id="repeatMissed" checked> Repeat questions I get wrong later in the round until I get them right (score still counts first try)</label>
+    <p class="hint">Shortcuts: <kbd>1</kbd>–<kbd>4</kbd> pick an answer, <kbd>T</kbd>/<kbd>F</kbd> for true/false, <kbd>Enter</kbd> submit / next.</p>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="hidden">
+  <div class="topbar"><span id="qTitle"></span><span id="qCount"></span></div>
+  <div class="bar"><div id="qBar"></div></div>
+  <div class="card" id="qCard"></div>
+  <div class="row" style="justify-content:space-between">
+    <button class="btn" onclick="if(confirm('Quit this quiz and see results so far?'))finish()">End &amp; see results</button>
+    <span id="liveScore" style="color:var(--muted)"></span>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="results" class="hidden">
+  <div class="card resultsHero">
+    <div id="rTitle" style="color:var(--muted);font-weight:600;margin-bottom:8px"></div>
+    <div class="ring" id="rRing"><div><div class="score" id="rScore"></div></div></div>
+    <div class="msg" id="rMsg"></div>
+    <div class="row" style="justify-content:center">
+      <button class="btn primary" id="retryBtn" onclick="retryWrong()">Retry the ones I got wrong</button>
+      <button class="btn" onclick="restart()">Same quiz again</button>
+      <button class="btn" onclick="goHome()">Back to menu</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>📝 Your answers</h2>
+    <div class="filters">
+      <button class="btn on" data-f="all" onclick="setFilter('all')">All</button>
+      <button class="btn" data-f="no" onclick="setFilter('no')">Wrong</button>
+      <button class="btn" data-f="ok" onclick="setFilter('ok')">Right</button>
+    </div>
+    <div id="rList"></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const LECTURES = {
+ 1:"What is heritage?",
+ 2:"Defining heritage (archaeological heritage)",
+ 3:"Conservation, management & standard-setting tools",
+ 4:"UNESCO & World Heritage",
+ 5:"Stewardship & sustainability",
+ 6:"Public archaeology",
+ 7:"Indigenous archaeologies & NAGPRA",
+ 8:"Cultural landscapes, geoparks & ecomuseums",
+ 9:"Cultural heritage & museums",
+ 10:"Heritage at risk: climate change",
+ 11:"Heritage at risk: conflict & the Blue Shield",
+ 12:"Illicit antiquities: return, repatriation, restitution",
+ 13:"El Nido (Palawan) & multicultural heritages",
+ 14:"Quick-fire: dates & terms"
+};
+
+// mc: o[0] correct (shuffled at runtime); w[i] = why o[i+1] is wrong; e = why the right answer is right.
+const Q = [
+// ===== L1 What is heritage? =====
+{l:1,t:"mc",q:"What is the format of the ARCH20570 exam?",
+ o:["In-person, 2 hours, essay questions, 35%","In-person, 2 hours, short answers, 50%","Online, 2 hours, essay questions, 35%","In-person, 3 hours, essay questions, 40%"],
+ w:["It is essays, not short answers, and worth 35% not 50%.","It is sat in person, not online.","It is 2 hours (not 3) and worth 35% (not 40%)."],
+ e:"The exam is in-person, 2 hours, essay-based and worth 35% of the module. Because it is essays, the lecture's 'likely essay angles' and case studies matter as much as definitions."},
+{l:1,t:"fb",q:"Lowenthal (1996): History explores and explains pasts; heritage ___ pasts so as to infuse them with present purposes.",a:["clarifies","clarify"],
+ e:"Heritage CLARIFIES pasts. Lowenthal's contrast: history tries to explain a past that grows more opaque over time, while heritage simplifies and selects the past so it serves today's needs (identity, pride, politics). That is why heritage is never neutral."},
+{l:1,t:"fb",q:"The common thread in the dictionary definitions: heritage is valued and ___.",a:["inherited"],
+ e:"Every definition (OED, Merriam-Webster) combines two ideas: something VALUED and something INHERITED from previous generations. Since people choose what to value, heritage always involves a value judgement."},
+{l:1,t:"mc",q:"Which instrument defines intangible cultural heritage as practices, representations, expressions, knowledge and skills?",
+ o:["Intangible Heritage Convention (2003)","World Heritage Convention (1972)","Diversity of Expressions Convention (2005)","Faro Convention (2005)"],
+ w:["The 1972 Convention covers cultural and natural sites of Outstanding Universal Value — tangible places.","The 2005 UNESCO convention promotes diversity of cultural expressions (e.g. cultural industries), not the ICH definition.","Faro (Council of Europe) is about heritage being for everyone, not the formal ICH definition."],
+ e:"The 2003 Convention for the Safeguarding of the Intangible Cultural Heritage defines ICH as practices, representations, expressions, knowledge and skills (plus linked objects and spaces) that communities recognise as their heritage, transmitted and constantly recreated."},
+{l:1,t:"tf",q:"Under the 2003 Convention, intangible heritage is passed down unchanged and fixed in form.",a:false,
+ e:"False. The Convention stresses that ICH is CONSTANTLY RECREATED by communities in response to their environment, nature and history. It is living heritage — change is part of it, which is why it gives identity AND continuity."},
+{l:1,t:"mc",q:"Under the 2003 Convention, who must recognise something as their intangible heritage?",
+ o:["Communities, groups and sometimes individuals","UNESCO and its expert advisory bodies","National governments and ministries","Heritage experts, academics and curators"],
+ w:["UNESCO keeps lists, but recognition must come from the bearers of the heritage.","States nominate elements, but the definition rests on community recognition.","The Convention deliberately avoids an expert-only definition."],
+ e:"Recognition comes from the COMMUNITIES, GROUPS and sometimes INDIVIDUALS who practise it. This bottom-up idea is a key contrast with older, expert-led ('objective') heritage judgements."},
+{l:1,t:"mc",q:"According to Vecco (2010), the concept of heritage began (1930s) with…",
+ o:["The historic monument","Intangible heritage","Whole historic cities","Rural and vernacular heritage"],
+ w:["Intangible heritage was the LATEST addition, not the first.","Historic cities came later as the concept widened from single monuments.","Rural and vernacular heritage were added in the middle stage of the expansion."],
+ e:"Vecco traced the concept through international charters: it began with the HISTORIC MONUMENT (Athens Charter 1931), widened to sites, urban context, historic cities and gardens, rural/vernacular heritage and folklore, and finally intangible heritage. Takeaway: the definition keeps expanding."},
+{l:1,t:"mc",q:"Vecco: what changed when intangible heritage was added?",
+ o:["Subjective criteria entered alongside objective ones","Natural heritage was removed from the definition","Heritage became limited to state-owned property","Only UNESCO experts could designate heritage"],
+ w:["Natural heritage was never removed; the concept only widened.","Nothing restricted heritage to state property — the opposite trend happened.","ICH actually moves recognition toward communities, away from experts."],
+ e:"Earlier tangible heritage was judged on 'objective criteria' (age, fabric, art-historical value). Intangible heritage brought 'subjective criteria' — what communities feel is theirs. Useful essay point: heritage is a value judgement."},
+{l:1,t:"tf",q:"'Intangible' is rarely applied to natural heritage, because intangible heritage is defined as human cultural heritage.",a:true,
+ e:"True. In the lecture's 2×2 table, natural heritage 'seems to count as tangible only'. Intangible heritage is defined in human cultural terms (traditions, skills), so it is rarely applied to nature — though cultural landscapes later blur this line."},
+{l:1,t:"mc",q:"The module theme 'Patrimony' mainly asks…",
+ o:["Who owns heritage and whose is it?","Who is responsible for caring for it?","How is heritage presented locally?","How do museums and tourism use it?"],
+ w:["That is STEWARDSHIP — responsibility, not ownership.","That is the 'local heritage: presentation, engagement' theme.","That is 'heritage as industry' (museums, parks, tourism)."],
+ e:"PATRIMONY = heritage as something inherited, raising ownership: who owns it, whose is it, what is it? Contrast with stewardship (who is responsible). Good essay hook for repatriation debates (Elgin Marbles, NAGPRA)."},
+{l:1,t:"mc",q:"Lowenthal: heritage aligns us with forebears whose ___ we share and whose ___ we shun.",
+ o:["virtues … vices","language … laws","land … conflicts","beliefs … rulers"],
+ w:["Not Lowenthal's wording — the point is moral selection.","Not the phrase; the contrast is moral (good vs bad traits).","Not the phrase; Lowenthal contrasts virtues and vices."],
+ e:"'Forebears whose VIRTUES we share and whose VICES we shun.' Heritage is selective: we keep the flattering parts of the past and drop the rest, which is why it serves the present (compare Hashima Island's silence on forced labour)."},
+{l:1,t:"mc",q:"What did the leprechaun postcard and mariachi images in Lecture 1 raise?",
+ o:["Commodified or stereotyped heritage","Intangible heritage at risk of loss","Heritage protected by legislation","Natural heritage linked to culture"],
+ w:["They weren't about loss; they showed heritage turned into clichés.","They had nothing to do with legal protection.","They were cultural images, not natural heritage."],
+ e:"The images raised COMMODIFIED/STEREOTYPED heritage and the open question 'what is NOT heritage?' — if anything with cultural value can be heritage, stereotypes and souvenirs complicate the idea."},
+
+// ===== L2 Defining heritage =====
+{l:2,t:"mc",q:"The Valletta Treaty on archaeological heritage was adopted in…",
+ o:["1992, by the Council of Europe","1992, by UNESCO","1972, by the Council of Europe","1994, by ICOMOS"],
+ w:["Right year, wrong body — Valletta is a Council of Europe treaty.","1972 is the World Heritage Convention year.","1994 is the Nara Document; ICOMOS doesn't make treaties."],
+ e:"Valletta Treaty = 1992, Council of Europe (the revised European Convention on the Protection of the Archaeological Heritage). Remember: Council of Europe also did Amsterdam 1975, Faro 2005 and Nicosia 2017."},
+{l:2,t:"fb",q:"Valletta: archaeological heritage = all remains, objects and any other ___ of humankind from past times.",a:["traces","trace"],
+ e:"'All remains, objects and any other TRACES of humankind.' This is deliberately broad: structures, buildings, sites, moveable objects and their context, on land or underwater."},
+{l:2,t:"mc",q:"Which is NOT part of the Valletta test for archaeological heritage?",
+ o:["It is over 100 years old","It shows human interaction with the environment","It enhances knowledge of human history","It was found using archaeological techniques"],
+ w:["This IS one of the three Valletta tests — a trace must show people interacting with their natural environment.", "This IS one of the three tests — the trace must add to knowledge of human history.", "This IS one of the three tests — it must have been discovered by archaeological techniques."],
+ e:"The Valletta test has three parts: interaction with the natural environment, enhancing knowledge of human history, and discovery by archaeological techniques. There is NO age threshold — so even recent traces can count."},
+{l:2,t:"tf",q:"Because of the Valletta definition, all archaeological activity (survey, excavation, finds processing) is also heritage activity.",a:true,
+ e:"True. Since ALL traces of humankind count (not just artefacts from 'sites'), every archaeological activity is also a heritage activity. Good essay point for 'is all archaeology heritage?'"},
+{l:2,t:"fb",q:"Preservation in situ (Historic England) = conserving an archaeological asset in its ___ location.",a:["original"],
+ e:"In its ORIGINAL location. It covers sites preserved within development schemes and long-term management of wetland sites, and is treated as the first option."},
+{l:2,t:"mc",q:"Which is NOT one of the UNESCO manual's reasons for making in situ preservation the first option?",
+ o:["Excavation is always too costly","The site of a historic event is authentic","Context defines significance","Heritage is finite"],
+ w:["This IS one of the four reasons.","This IS one of the four reasons.","This IS one of the four reasons."],
+ e:"The four reasons: (1) the site is authentic, (2) context defines significance, (3) heritage is finite, (4) many sites can't be preserved in situ anyway. Cost isn't one — and the lecture asked whether in situ is even viable."},
+{l:2,t:"mc",q:"In Ireland, who can carry out auger/borehole survey WITHOUT OPW permission?",
+ o:["Geographers","Archaeologists","Conservators","Heritage officers"],
+ w:["Archaeologists are the group that DOES need OPW permission — that contrast is the whole point.", "Conservators weren't part of this example; the lecture compared geographers with archaeologists.", "Heritage officers weren't part of this example; the lecture compared geographers with archaeologists."],
+ e:"GEOGRAPHERS can auger without permission but ARCHAEOLOGISTS cannot — the same physical activity is regulated differently. Use it to argue that what the law protects is inconsistent (like farmers continuing destructive land use over known monuments)."},
+{l:2,t:"mc",q:"May and Cassar (2005), English Heritage climate scoping study, argued we should…",
+ o:["Plan for change, not hold heritage in stasis","Preserve every site in situ whatever the cost","Excavate all threatened coastal sites now","Rely on invisible, non-invasive fixes"],
+ w:["They warned in situ may end up DESTROYING rather than preserving.","They asked which sites we 'let go' — not rescue everything.","They said invisible/non-invasive fixes may NOT be possible."],
+ e:"Professional preparedness: plan for climate change, don't keep heritage in stasis, ask which sites to 'let go', accept that in situ may destroy and invisible fixes may be impossible. Links to Lecture 10 (adaptation vs letting go)."},
+{l:2,t:"fb",q:"Slogan on a slide: 'Monuments have no ___. They must have yours.'",a:["voice"],
+ e:"'Monuments have no VOICE. They must have yours.' — a call for public advocacy, linking protection to people rather than law alone."},
+{l:2,t:"mc",q:"Which case was used in Lecture 2 for LOOTING?",
+ o:["Qasr Ibrim","Petra","Bru na Boinne","Stonehenge"],
+ w:["Petra was the tourism-pressure example (development or destruction?).","Bru na Boinne illustrated core and buffer-zone boundaries.","Stonehenge's landscape maps also showed boundary problems."],
+ e:"QASR IBRIM (Nubia) was the looting example among threats: closed sites, fencing/gabions, tourism (Petra), looting (Qasr Ibrim), austerity cuts (Greece) and destroyed monuments."},
+{l:2,t:"mc",q:"Bru na Boinne's core area and buffer zone illustrate which problem?",
+ o:["Protection follows boundaries, leaving gaps","Looted objects end up in museum collections","Climate change erodes sites on the coast","Farmers need permits for any land use change"],
+ w:["That's the 'objects' problem (antiquities trade, Parthenon marbles).","Not the point of the boundary maps.","Farmers may CONTINUE destructive use — the opposite."],
+ e:"PLACES are protected by drawn boundaries (core + buffer at Bru na Boinne, Stonehenge maps), so parts of a landscape fall outside. Pairs with the 'activities' (OPW auger) and 'objects' (illicit antiquities) examples."},
+{l:2,t:"mc",q:"What does ICAHM stand for?",
+ o:["International Committee on Archaeological Heritage Management","International Council for Archaeology and Historic Monuments","International Commission on Archaeological Heritage Monitoring","International Centre for Archaeological Heritage Methods"],
+ w:["Close, but it's a Committee on heritage MANAGEMENT.","'Monitoring' is wrong — it's Management.","Not a 'Centre' and not 'Methods'."],
+ e:"ICAHM = ICOMOS's International Committee on Archaeological Heritage Management — one of the stakeholders listed alongside the Heritage Council, community groups, archives, media, divers and volunteers."},
+{l:2,t:"tf",q:"Everyone stakes a claim on heritage, and everyone is equally legally responsible for it.",a:false,
+ e:"False. The lecture's point: EVERYONE stakes a claim, but only CERTAIN people are legally responsible. That gap between claim and responsibility drives much of the stewardship debate."},
+
+// ===== L3 Conservation, management, standards =====
+{l:3,t:"mc",q:"What distinguishes MANAGEMENT from CONSERVATION?",
+ o:["Management is the system of assessing and monitoring","Management protects the fabric and its values","Management is carried out only by local volunteers","Management applies only to World Heritage sites"],
+ w:["That is the definition of CONSERVATION.","Not true — Chauvet is managed by a ministry, Wemyss by volunteers.","Management applies to any heritage."],
+ e:"CONSERVATION = protecting fabric and values. MANAGEMENT = the system around it: assess vulnerabilities, pressures and changes, monitor impacts, propose interventions. Chauvet (expert) and Wemyss (community) show two management models."},
+{l:3,t:"mc",q:"Chauvet Cave (France) was used as an example of…",
+ o:["Expert monitoring of a closed site","Community stewardship by volunteers","A site delisted from World Heritage","An ecomuseum run by local people"],
+ w:["That was Wemyss Caves (Save Wemyss Ancient Caves Society).","Chauvet hasn't been delisted.","Ecomuseums were Lecture 8 (e.g. Te Fare Natura)."],
+ e:"Chauvet is CLOSED to the public and monitored by experts in the French Ministry of Culture's Chauvet Cave Preservation Department — relative humidity, temperature, radon and CO2 in a stable karst climate."},
+{l:3,t:"mc",q:"Chauvet Cave paintings date to c.___ and were discovered in ___.",
+ o:["32,000–36,000 BP; 1994","32,000–36,000 BP; 1964","12,000–16,000 BP; 1994","4,500 BP; 1994"],
+ w:["Right date range, wrong year — 1964 is the Venice Charter.","Too young — Chauvet is far older.","4,500 years is Writing-on-Stone's pictographs."],
+ e:"c. 32,000–36,000 BP, discovered 1994 — among the oldest cave paintings known, which is why the cave is closed and climate-monitored."},
+{l:3,t:"mc",q:"Which is NOT monitored at Chauvet Cave?",
+ o:["Visitor numbers","Relative humidity","Radon levels","Carbon dioxide"],
+ w:["Relative humidity IS monitored — damp would damage 32,000-year-old paintings.", "Radon IS monitored — a natural gas that builds up in closed karst caves.", "CO2 IS monitored — it changes the cave's micro-climate and can damage the walls."],
+ e:"Monitored: relative humidity, temperature, radon and CO2. Visitors aren't counted because the cave is CLOSED to the public."},
+{l:3,t:"fb",q:"Wemyss Caves (Fife) hold the largest concentration of ___ cave carvings.",a:["pictish"],
+ e:"PICTISH carvings — 49 of the roughly 60 known in caves. Coastal setting on the Fife Coastal Path, land owned by Wemyss Estates."},
+{l:3,t:"mc",q:"Who is custodian of the Wemyss Caves?",
+ o:["Save Wemyss Ancient Caves Society","Historic Environment Scotland","Wemyss Estates, the landowners","The National Trust for Scotland"],
+ w:["Not named as custodian — a voluntary society is.","Wemyss Estates OWNS the land but isn't the custodian.","Not involved in the lecture's example."],
+ e:"The voluntary SAVE WEMYSS ANCIENT CAVES SOCIETY works with partners on a conservation plan — the community-stewardship example, contrasted with Chauvet's expert model."},
+{l:3,t:"mc",q:"How many resolutions did the 1931 Athens Charter have?",
+ o:["7","10","5","12"],
+ w:["10 is the number of World Heritage criteria, not Athens resolutions.", "Too few — Athens had 7 (organisations, criticism, legislation, reburial, modern materials, custody, surroundings).", "Too many — Athens had 7."],
+ e:"7 resolutions, from the 1st International Congress of Architects and Technicians of Historic Monuments. Technical focus on restoration, but it recognised the monument's surroundings."},
+{l:3,t:"mc",q:"Which is an Athens Charter (1931) resolution?",
+ o:["Unrestored excavated sites should be reburied","Authenticity depends on cultural context","Historic buildings should stay in social use","Landscape setting is integral to interpretation"],
+ w:["That's the Nara Document (1994).","That's the Venice Charter (1964).","That's the Ename Charter (2008)."],
+ e:"Athens resolution 4: excavated sites not restored at once should be REBURIED for protection. Others: international organisations, expert criticism, national legislation, modern materials allowed, custodial protection, protect surroundings."},
+{l:3,t:"tf",q:"The Athens Charter allowed modern techniques and materials to be used in restoration.",a:true,
+ e:"True — resolution 5. Contrast with the Venice Charter's stronger emphasis on respecting original fabric and minimal intervention."},
+{l:3,t:"mc",q:"The 1964 Venice Charter led directly to the founding of…",
+ o:["ICOMOS","ICCROM","ICOM","UNESCO"],
+ w:["ICCROM opened in Rome in 1959, before Venice.","ICOM is the museums council, not founded by Venice.","UNESCO was founded in 1945."],
+ e:"ICOMOS was founded in 1964 after the Venice Charter. It's an NGO (11,000+ members, ~30 scientific committees) and the advisory body that EVALUATES World Heritage nominations."},
+{l:3,t:"mc",q:"Main criticism of the Venice Charter?",
+ o:["Too European and 'monumentalist'","Too focused on intangible heritage","Ignored the setting of monuments","Allowed heavy reconstruction"],
+ w:["Venice is about monuments, not intangible heritage.","Venice explicitly included the SETTING.","Venice favoured minimal intervention."],
+ e:"Venice became the dominant global discourse but was criticised as EUROPEAN and 'MONUMENTALIST' — built on stone-monument traditions. The Nara Document (1994) responded by making authenticity culturally contextual."},
+{l:3,t:"mc",q:"Which principle belongs to the Venice Charter (1964)?",
+ o:["Minimal intervention; respect original fabric","Authenticity cannot be measured objectively","Heritage is everywhere and for everyone","Unrestored excavated sites should be reburied"],
+ w:["That's Nara (1994).","That's Faro (2005).","That's Athens (1931)."],
+ e:"Venice: original fabric respected, buildings kept in socially useful use, setting as well as monument, MINIMAL INTERVENTION, stronger on authenticity and integrity."},
+{l:3,t:"mc",q:"The 1994 Nara Document argued that authenticity…",
+ o:["Depends on cultural context","Lies only in original materials","Rules out any reconstruction","Is judged by ICOMOS alone"],
+ w:["That's the Venice view Nara challenged.","Nara allows culturally accepted renewal (Japanese wood).","Nara stresses cultural context, not one body."],
+ e:"Nara: authenticity is CULTURALLY CONTEXTUAL and can't be measured objectively. Example: Japanese temples where timber is regularly replaced but craft and form give authenticity. Used to defend Mostar's rebuild."},
+{l:3,t:"fb",q:"The Burra Charter (1979) was produced by ___ ICOMOS.",a:["australia","australian","australia icomos"],
+ e:"AUSTRALIA ICOMOS; revised 1981, 1988, 1999, 2013. Also cited in Lecture 8 as recognising nature–culture links."},
+{l:3,t:"mc",q:"The 1975 Declaration of Amsterdam promoted…",
+ o:["Integrated conservation of towns and villages","Protection of cultural property in armed conflict","Return of illegally exported cultural objects","Protection of underwater cultural heritage"],
+ w:["That's the 1954 Hague Convention.","That's UNESCO 1970 / UNIDROIT 1995.","That's the 2001 UNESCO Convention."],
+ e:"Amsterdam (1975): INTEGRATED conservation of whole towns and villages, not just individual buildings; European architectural heritage as a shared treasure."},
+{l:3,t:"mc",q:"Which type of UNESCO instrument is LEGALLY BINDING?",
+ o:["Convention","Declaration","Recommendation","Operational Guideline"],
+ w:["Generally not binding — recognises principles.","Not binding — guidelines to influence national law.","Guidelines implement a convention but aren't the treaty itself."],
+ e:"A CONVENTION is a treaty a State Party binds itself to under international law (e.g. World Heritage Convention). Declarations state principles (Universal Declaration on Cultural Diversity); Recommendations guide practice (2011 Historic Urban Landscape)."},
+{l:3,t:"mc",q:"The 2011 Historic Urban Landscape instrument is a…",
+ o:["Recommendation","Convention","Declaration","Charter"],
+ w:["It's not a binding treaty.","It's not a declaration of universal principles.","Charters are ICOMOS-type documents; this is UNESCO."],
+ e:"The 2011 RECOMMENDATION on the Historic Urban Landscape — non-binding guidance meant to influence national laws and practice."},
+{l:3,t:"mc",q:"Which statement about ICCROM is correct?",
+ o:["Advisory body in Rome; does not evaluate sites","NGO founded in 1964 that evaluates sites","Committee of 21 States that inscribes sites","Council that sets the museum code of ethics"],
+ w:["That describes ICOMOS.","That's the World Heritage Committee.","That's ICOM."],
+ e:"ICCROM: founded in Rome (opened 1959) after a 1956 UNESCO resolution. Advisory body to the World Heritage Committee, but it does NOT evaluate sites — ICOMOS does."},
+{l:3,t:"mc",q:"The 2008 ICOMOS Ename Charter stresses that…",
+ o:["Setting is integral to significance and interpretation","Authenticity depends on each culture's context","Heritage value belongs mainly to the nation state","Excavation should be avoided wherever possible"],
+ w:["That's Nara.","Not Ename's message.","Not Ename's message."],
+ e:"Ename (2008): the surrounding LANDSCAPE and SETTING are integral to a site's significance and interpretation. Connects to Jodrell Bank's hidden visitor centre."},
+{l:3,t:"mc",q:"Wood Buffalo National Park (Canada) illustrates…",
+ o:["Inscription that ignored Indigenous attachment","Denial of wartime forced labour at a site","Successful repatriation of all ancestral remains","Coastal erosion destroying a promontory fort"],
+ w:["That's Hashima Island.","That's NAGPRA / Kennewick.","That's Dunbeg."],
+ e:"Wood Buffalo was inscribed for NATURAL values only, with no recognition of the Athabasca Chipewyan and Mikisew Cree First Nations, and is affected by oil sands outside the park. Core question: who holds power to decide value?"},
+{l:3,t:"mc",q:"Hashima Island (Japan, inscribed 2015) shows heritage is contested because…",
+ o:["Japan avoided acknowledging wartime forced labour","Indigenous values were excluded from inscription","Tourists caused severe damage to the site","It was delisted after waterfront redevelopment"],
+ w:["That's Wood Buffalo.","Not the lecture's point.","Not delisted — delisted sites are Oman, Dresden, Liverpool."],
+ e:"Part of the Meiji Industrial Revolution serial site. Japan didn't want to acknowledge forced labour by Chinese and Korean people — heritage as selective (Lowenthal's virtues and vices)."},
+{l:3,t:"mc",q:"Jodrell Bank's 'First Light' centre is notable because…",
+ o:["It is hidden in an arboretum to protect setting","It replaced the original Lovell telescope","It was funded entirely by ICOMOS grants","Its construction caused the site to be delisted"],
+ w:["The Lovell telescope (1957) remains the OUV.","Not stated — it cost £21M.","Jodrell Bank is not delisted."],
+ e:"Jodrell Bank (OUV: 'masterpiece of human creative genius', Lovell telescope 1957). The £21M First Light centre was HIDDEN in an arboretum so the landscape setting stays intact."},
+{l:3,t:"mc",q:"The 1899/1907 Hague Conventions were criticised for…",
+ o:["A Western focus on antiquities and sites","Ignoring cultural heritage entirely in war","Covering only intangible heritage","Being only non-binding recommendations"],
+ w:["They did protect important buildings and sites.","They covered buildings/sites, not ICH.","They were binding rules of war."],
+ e:"The early Hague Conventions protected buildings of historical, religious, scientific or artistic importance in war, but with a WESTERN-CENTRIC focus on antiquities and archaeological sites."},
+
+// ===== L4 UNESCO & World Heritage =====
+{l:4,t:"mc",q:"UNESCO was established in…",
+ o:["1945","1954","1964","1972"],
+ w:["1954 is the Hague Convention.","1964 is the Venice Charter/ICOMOS.","1972 is the World Heritage Convention."],
+ e:"UNESCO was founded in 1945. Article 1 of its Constitution: contribute to peace and security through collaboration in education, science and culture — which is why heritage is framed as peace-building."},
+{l:4,t:"fb",q:"OUV stands for Outstanding Universal ___.",a:["value"],
+ e:"Outstanding Universal VALUE: cultural/natural significance so exceptional it transcends national boundaries and matters to all humanity, present and future (Operational Guidelines paras 49, 52)."},
+{l:4,t:"mc",q:"What triggered the Nubia Campaign (from 1960)?",
+ o:["The Aswan High Dam","An earthquake in Upper Egypt","Looting during the Suez Crisis","Desert erosion of temples"],
+ w:["No earthquake — it was flooding from a dam.","Not looting — rising water.","Not erosion — rising water."],
+ e:"The ASWAN HIGH DAM created Lake Nasser (500 km), flooding Nile sites in Egypt and Sudan. The first global UNESCO-assisted rescue; 23 temples saved, including moving Abu Simbel."},
+{l:4,t:"mc",q:"How many temples were documented and saved in the Nubia Campaign?",
+ o:["23","13","32","7"],
+ w:["Too few — 23 temples were saved.", "Digits reversed — it was 23.", "7 is the number of Athens Charter resolutions, not Nubian temples."],
+ e:"23 temples, including relocation of Ramesses II's temples at Abu Simbel."},
+{l:4,t:"tf",q:"A downside of the Nubia Campaign was that 50% of finds were granted to the countries that excavated.",a:true,
+ e:"True. Half the finds went to the foreign excavating countries — an ethical issue linking to later debates on ownership and repatriation."},
+{l:4,t:"mc",q:"What was novel about the 1972 World Heritage Convention?",
+ o:["It joined nature and culture in one text","It was the first rules of war for heritage","It defined intangible heritage formally","It banned trade in looted antiquities"],
+ w:["Rules of war: Hague 1899/1907, Lieber 1863.","That was 2003.","That was 1970."],
+ e:"The 1972 Convention joined NATURE conservation and CULTURAL property preservation in a single document. Its Operational Guidelines set inscription criteria and monitoring/reporting rules."},
+{l:4,t:"mc",q:"The World Heritage Committee is made up of…",
+ o:["21 elected States Parties, meeting yearly","196 States Parties, meeting every 2 years","21 ICOMOS experts, meeting yearly","10 permanent states, meeting twice a year"],
+ w:["196 is total States Parties; every 2 years is the 1970 Convention meeting.","Members are States, not experts — ICOMOS only advises.","No permanent members."],
+ e:"21 elected STATES PARTIES, meeting ONCE A YEAR to inscribe sites, examine state-of-conservation reports and ask States to act if a property is badly managed."},
+{l:4,t:"mc",q:"How many World Heritage properties are there in total (per the lecture)?",
+ o:["1,273","1,173","991","1,372"],
+ w:["Off by 100 — the total is 1,273.", "991 is only the CULTURAL properties, not the total.", "Digits swapped — the total is 1,273."],
+ e:"1,273 total: 991 cultural, 240 natural, 42 mixed (134 cultural landscapes, 51 transboundary). 173 of 196 States Parties have properties."},
+{l:4,t:"mc",q:"Cultural vs natural World Heritage properties:",
+ o:["991 cultural vs 240 natural","240 cultural vs 991 natural","891 cultural vs 340 natural","991 cultural vs 142 natural"],
+ w:["Reversed — cultural sites far outnumber natural ones.", "Neither number is right — it's 991 cultural and 240 natural.", "991 cultural is right, but 142 is wrong (42 is the MIXED count)."],
+ e:"991 cultural vs 240 natural (42 mixed). The imbalance supports an essay argument that the List is Eurocentric/culture-heavy."},
+{l:4,t:"mc",q:"To be inscribed, a property must…",
+ o:["Meet ≥1 criterion, integrity/authenticity, management","Meet at least three criteria plus integrity only","Meet all ten criteria and be owned by the state","Meet one criterion; no management plan is needed"],
+ w:["Only ONE criterion is needed.","Nobody meets all ten; ownership isn't required.","Protection and management is required."],
+ e:"Three requirements: at least ONE of the ten criteria + INTEGRITY and/or AUTHENTICITY + an adequate PROTECTION AND MANAGEMENT system."},
+{l:4,t:"tf",q:"Criteria i–vi are cultural; criteria vii–x are natural.",a:true,
+ e:"True. Six cultural criteria (i–vi) and four natural (vii–x). A MIXED site (42 of them, e.g. St Kilda) meets at least one of each. Memory trick: i–vi = what people made or did; vii–x = beauty, geology, ecology, habitats."},
+{l:4,t:"mc",q:"Sydney Opera House was the lecture's example of criterion…",
+ o:["i","iii","iv","vi"],
+  w:["No — criterion iii = unique testimony to a living or vanished civilisation (Petra).","No — criterion iv = outstanding building/ensemble illustrating a stage in history (Gelati Monastery).","No — criterion vi = associated with events, ideas or beliefs of universal significance (Hiroshima, Mostar)."],
+ e:"Criterion i: MASTERPIECE OF HUMAN CREATIVE GENIUS. Sydney Opera House (Utzon's design) is the classic example; Jodrell Bank's OUV uses the same phrase."},
+{l:4,t:"mc",q:"Petra (Jordan) was the example for criterion…",
+ o:["iii","i","v","ii"],
+  w:["No — criterion i = masterpiece of human creative genius (Sydney Opera House).","No — criterion v = traditional settlement or land/sea use (Vega Archipelago).","No — criterion ii = important interchange of human values (Erzgebirge mining region)."],
+ e:"Criterion iii: UNIQUE OR EXCEPTIONAL TESTIMONY to a living or vanished cultural tradition or civilisation — Petra as testimony to the Nabataeans."},
+{l:4,t:"mc",q:"Hiroshima Peace Memorial (Genbaku Dome) was the example for criterion…",
+ o:["vi","iv","iii","i"],
+  w:["No — criterion iv = outstanding building/ensemble illustrating a stage in history (Gelati Monastery).","No — criterion iii = unique testimony to a living or vanished civilisation (Petra).","No — criterion i = masterpiece of human creative genius (Sydney Opera House)."],
+ e:"Criterion vi: DIRECTLY ASSOCIATED with events, ideas or beliefs of outstanding universal significance — used only in exceptional cases or with other criteria. Mostar was inscribed under vi only too."},
+{l:4,t:"mc",q:"Which was the FIRST site inscribed (1978), example for criterion ix?",
+ o:["Galapagos Islands","Okavango Delta","Kilimanjaro National Park","Hawaii Volcanoes"],
+ w:["Okavango = criterion x.","Kilimanjaro = criterion vii.","Hawaii Volcanoes = criterion viii."],
+ e:"GALAPAGOS (Ecuador), first inscribed 1978 — criterion ix: significant ONGOING ECOLOGICAL AND BIOLOGICAL PROCESSES (the islands that inspired Darwin)."},
+{l:4,t:"mc",q:"Kilimanjaro National Park → criterion…",
+ o:["vii","viii","ix","x"],
+  w:["No — criterion viii = major stages of earth's history, geology (Hawaii Volcanoes).","No — criterion ix = ongoing ecological and biological processes (Galapagos).","No — criterion x = key habitats for biodiversity, threatened species (Okavango)."],
+ e:"Criterion vii: SUPERLATIVE NATURAL PHENOMENA / EXCEPTIONAL NATURAL BEAUTY — Kilimanjaro's snow-capped peak and glaciers (which have lost 82% of their mass — Lecture 10)."},
+{l:4,t:"mc",q:"Hawaii Volcanoes National Park → criterion…",
+ o:["viii","vii","ix","x"],
+  w:["No — criterion vii = superlative natural phenomena / natural beauty (Kilimanjaro).","No — criterion ix = ongoing ecological and biological processes (Galapagos).","No — criterion x = key habitats for biodiversity, threatened species (Okavango)."],
+ e:"Criterion viii: MAJOR STAGES OF EARTH'S HISTORY, ongoing GEOLOGICAL processes and landforms."},
+{l:4,t:"mc",q:"Okavango Delta (Botswana) → criterion…",
+ o:["x","ix","vii","viii"],
+  w:["No — criterion ix = ongoing ecological and biological processes (Galapagos).","No — criterion vii = superlative natural phenomena / natural beauty (Kilimanjaro).","No — criterion viii = major stages of earth's history, geology (Hawaii Volcanoes)."],
+ e:"Criterion x: most important NATURAL HABITATS for in-situ conservation of BIODIVERSITY, including threatened species."},
+{l:4,t:"mc",q:"Vega Archipelago (Norway) → criterion…",
+ o:["v","iv","ii","vi"],
+  w:["No — criterion iv = outstanding building/ensemble illustrating a stage in history (Gelati Monastery).","No — criterion ii = important interchange of human values (Erzgebirge mining region).","No — criterion vi = associated with events, ideas or beliefs of universal significance (Hiroshima, Mostar)."],
+ e:"Criterion v: TRADITIONAL SETTLEMENT or LAND/SEA USE representative of a culture, vulnerable to irreversible change."},
+{l:4,t:"mc",q:"Erzgebirge/Krusnohori Mining Region → criterion…",
+ o:["ii","iv","i","iii"],
+  w:["No — criterion iv = outstanding building/ensemble illustrating a stage in history (Gelati Monastery).","No — criterion i = masterpiece of human creative genius (Sydney Opera House).","No — criterion iii = unique testimony to a living or vanished civilisation (Petra)."],
+ e:"Criterion ii: IMPORTANT INTERCHANGE OF HUMAN VALUES in architecture, technology, arts, town planning or landscape design — mining technology spread across Czechia/Germany."},
+{l:4,t:"fb",q:"Venice Charter Art. 9: restoration is based on respect for original material and 'stops where ___ begins'.",a:["conjecture"],
+ e:"'…stops where CONJECTURE begins' — don't guess or invent what isn't documented. Key for the authenticity vs reconstruction debate (Mostar)."},
+{l:4,t:"mc",q:"Mostar Old Bridge was inscribed in 2005 under…",
+ o:["Criterion vi only","Criteria i and iv","Criterion iii only","Criteria ii and vi"],
+ w:["Not i/iv — the fabric is rebuilt, so 'masterpiece' or 'building type' couldn't apply.", "Not iii — Mostar was valued for symbolism, not as testimony to a vanished civilisation.", "Only vi was used; ii (interchange of values) wasn't part of the inscription."],
+ e:"CRITERION VI ONLY — the bridge's symbolic power: coexistence of communities, human solidarity and international cooperation for peace. The rebuilt fabric couldn't carry the other criteria."},
+{l:4,t:"mc",q:"When was the Mostar bridge deliberately shelled and collapsed?",
+ o:["1993","1995","2004","1991"],
+ w:["1995 is when the Bosnian war ended, not when the bridge fell.", "2004 was the RECONSTRUCTION, not the destruction.", "1991 is too early — the bridge was shelled in 1993."],
+ e:"1993, during the Croat-Bosniak War. Rebuilt 2004; inscribed 2005."},
+{l:4,t:"mc",q:"Why can Mostar be argued to be authentic despite being rebuilt?",
+ o:["Authentic process and values in the rebuild","Most of its original stones survived intact","UNESCO dropped authenticity for this case","It was inscribed for natural values"],
+ w:["The bridge collapsed; the fabric is mostly new.","Authenticity still applied — it was met differently.","It's a cultural site."],
+ e:"The 2004 rebuild used authentic materials and techniques, didn't hide the rebuild, displayed original material in a museum and respected earlier layers. Authenticity of PROCESS and VALUES (Nara) rather than original fabric (Venice)."},
+{l:4,t:"mc",q:"The three aspects of INTEGRITY are…",
+ o:["Wholeness, intactness, absence of threats","Form and design, materials, use and function","Authenticity, legality, adequate funding","Location, setting, spirit and feeling"],
+ w:["Those are AUTHENTICITY aspects.","Not the integrity test.","Also authenticity aspects."],
+ e:"INTEGRITY (all properties): WHOLENESS (all attributes inside the boundary), INTACTNESS (nothing lost or decayed), ABSENCE OF THREATS (development, deterioration, neglect). Authenticity (cultural only) covers form, materials, use, setting, spirit, etc."},
+{l:4,t:"mc",q:"Which three sites have been DELISTED?",
+ o:["Arabian Oryx, Dresden Elbe Valley, Liverpool","Odesa Historic Centre, Everglades, Liverpool","Chan Chan, Dresden Elbe Valley, Arabian Oryx","Palmyra, Liverpool, Dresden Elbe Valley"],
+ w:["Odesa and Everglades are IN DANGER, not delisted.","Chan Chan is In Danger, not delisted.","Palmyra was damaged but not delisted."],
+ e:"Delisted: ARABIAN ORYX SANCTUARY (Oman, 2007), DRESDEN ELBE VALLEY (Germany, 2009, bridge), LIVERPOOL (UK, 2021, waterfront development). Delisting is the Committee's ultimate sanction."},
+{l:4,t:"mc",q:"Liverpool Maritime Mercantile City was delisted in…",
+ o:["2021","2009","2007","2019"],
+ w:["2009 is when DRESDEN was delisted.", "2007 is when the ARABIAN ORYX SANCTUARY was delisted.", "Close, but Liverpool lost its status in 2021."],
+ e:"2021, after waterfront development damaged its integrity. Order of the three delistings: Arabian Oryx (Oman) 2007 → Dresden Elbe Valley 2009 → Liverpool 2021. Delisting is the Committee's strongest sanction — useful for essays on whether World Heritage status actually protects sites."},
+{l:4,t:"mc",q:"Examples given for the List of World Heritage in Danger:",
+ o:["Odesa and Everglades","Liverpool and Dresden","Sydney Opera House and Petra","Galapagos and Okavango"],
+ w:["Those were DELISTED.","Not in danger examples.","Not the examples given."],
+ e:"Historic Centre of ODESA (Ukraine, war) and EVERGLADES (USA). 58 properties are In Danger; the World Heritage Fund helps States Parties."},
+{l:4,t:"mc",q:"The Carpathian beech forests are an example of a…",
+ o:["Serial transnational site","Associative cultural landscape","Delisted natural site","Mixed cultural-natural site"],
+ w:["Associative landscape = Writing-on-Stone, Tongariro.","Not delisted.","It's natural only."],
+ e:"SERIAL, TRANSNATIONAL site: 93 component parts in 18 countries (min 50 ha). Hashima/Meiji is a serial cultural site."},
+{l:4,t:"mc",q:"Tongariro (New Zealand, 1993) is an example of…",
+ o:["A cultural landscape","A serial transnational site","A delisted natural site","A historic urban landscape"],
+ w:["Single country site.","Not delisted.","It's mountains, not a city."],
+ e:"Tongariro was the first site inscribed as a CULTURAL LANDSCAPE ('combined works of nature and man'), recognising Maori spiritual links to the mountains."},
+
+// ===== L5 Stewardship & sustainability =====
+{l:5,t:"fb",q:"Stewardship = accepting or being assigned responsibility to shepherd and safeguard the valuables of ___.",a:["others"],
+ e:"…the valuables of OTHERS. Stewards don't own heritage; they look after it on behalf of others (including future generations)."},
+{l:5,t:"mc",q:"In the three stewardship roles, who are the DONORS?",
+ o:["Agencies and groups who fund it","Volunteers and professionals doing it","Lobbyists steering the outcome","Communities who own the land"],
+ w:["Those are the DOERS.", "Those are the PRACTITIONERS.", "Landowners aren't one of the three roles."],
+ e:"DOERS (volunteers, professionals do the work), DONORS (government agencies, stakeholder groups fund it), PRACTITIONERS (professionals, lobbyists steer everyone to the outcome)."},
+{l:5,t:"mc",q:"COMPACT is…",
+ o:["A UNESCO method for community stewardship","A risk index for climate vulnerability","A US law on repatriation of Native remains","An ICOM code of ethics for museum staff"],
+ w:["That's the Climate Vulnerability Index.","That's NAGPRA.","That's the ICOM Code of Ethics."],
+ e:"COMPACT: UNESCO methodology for engaging LOCAL COMMUNITIES in World Heritage stewardship — baseline assessment, conceptual model, site strategy, governance structures."},
+{l:5,t:"mc",q:"In COMPACT, the 'conceptual model' is…",
+ o:["A diagram of site processes and threats","A snapshot used to track trends over time","A plan allocating resources and grants","A structure deciding who reports progress"],
+ w:["That's the BASELINE ASSESSMENT.","That's the SITE STRATEGY.","That's GOVERNANCE."],
+ e:"Conceptual model = DIAGRAM of site processes, threats and opportunities. Baseline = snapshot; strategy = resources/grants; governance = who reports and develops."},
+{l:5,t:"mc",q:"In cultural resource management (CRM), 'best practice' is also…",
+ o:["The minimum acceptable standard","An optional ideal to aim for","A binding international treaty","Relevant only to World Heritage"],
+ w:["It's treated as a requirement, not optional.","It's guidance, not a treaty.","Applies to all CRM."],
+ e:"In CRM best practice = the MINIMUM standard. Problems: guidelines get applied to every site regardless of specifics, and best practice changes while guidelines often aren't updated."},
+{l:5,t:"tf",q:"Recovery theory says one recovery method suits every place and period.",a:false,
+ e:"False. Recovery theory warns AGAINST assuming one method fits all — identify cultural features specific to a people, place and time. Reconstruction theory then asks if recovery is representative enough for interpretations."},
+{l:5,t:"mc",q:"The example of outdated best practice was…",
+ o:["Seriation replaced by radiocarbon dating","Venice Charter principles replaced by Nara","Excavation replaced by in situ rules","Central museums replaced by ecomuseums"],
+ w:["Venice → Nara is a shift in principles, not the lecture's best-practice example.", "In situ rules weren't the example.", "Ecomuseums weren't the example."],
+ e:"1950s SERIATION chronologies → RADIOCARBON took decades to become the norm, driven by chemists, ecologists and physicists rather than the heritage industry. All dating had to be revised; some regions still lack robust chronologies."},
+{l:5,t:"mc",q:"Why was the Aalst Carnival removed from the Representative List of ICH?",
+ o:["Accusations of antisemitism","Loss of community support","It stopped being performed","Commercialisation by tourism"],
+ w:["The community still supported it — that wasn't the reason.", "It's still performed.", "Tourism wasn't the issue — antisemitism was."],
+ e:"ANTISEMITISM accusations. Shows ICH can perpetuate racism and xenophobia — a critique of uncritical heritage celebration."},
+{l:5,t:"mc",q:"The UN 2030 Agenda (adopted 2015) set how many SDGs?",
+ o:["17","12","21","15"],
+ w:["Too few — there are 17 goals.", "21 is the number of World Heritage Committee members.", "Close, but there are 17."],
+ e:"17 Sustainable Development Goals, adopted 2015, targets met by 2030. States have primary responsibility but businesses and communities are involved."},
+{l:5,t:"fb",q:"In the SDGs, culture is called 'the ___ goal'.",a:["missing"],
+ e:"'The MISSING goal' — culture isn't one of the 17 goals but appears in targets: 4.7 (cultural diversity education), 11.4 (protect heritage), 8 and 12 (sustainable tourism)."},
+{l:5,t:"mc",q:"Which SDG target is about protecting the world's cultural and natural heritage?",
+ o:["Target 11.4","Target 4.7","Target 8.9","Target 6.1"],
+ w:["4.7 = education for cultural diversity.","Goal 8 is tourism/jobs, not heritage protection.","Goal 6 is water (linked to Bali Subak)."],
+ e:"TARGET 11.4 (Goal 11, sustainable cities): strengthen efforts to protect and safeguard the world's cultural and natural heritage."},
+{l:5,t:"mc",q:"Skellig Michael: approved cap vs actual visitors in 2018?",
+ o:["Cap 11,100; 16,792 came","Cap 16,792; 11,100 came","Cap 11,100; 18,100 came","Cap 10,000; 16,792 came"],
+ w:["Reversed — the cap was the lower number (11,100) and was exceeded.", "The cap is right, but 16,792 visitors came, not 18,100.", "16,792 is right, but the cap was 11,100, not 10,000."],
+ e:"Cap 11,100, actual 16,792 (2018). Good for local tourism, bad for bird populations (An Taisce concerns). New plan: monitor impacts, 180 visitors per day."},
+{l:5,t:"mc",q:"Bali's Subak water system is based on which philosophy?",
+ o:["Tri Hita Karana","Chahar Bagh","Dúchas","Kaitiakitanga"],
+ w:["Chahar Bagh is the four-quadrant layout of the Persian Garden.", "Dúchas is the Irish sense of belonging Heaney linked to Tara.", "Kaitiakitanga is a Maori guardianship concept — not in the lecture and not Bali."],
+ e:"TRI HITA KARANA (harmony between people, nature and the divine). Subak: cooperative rice-terrace and water-temple system, 19,500 ha, linked to SDG 6."},
+{l:5,t:"mc",q:"Okinoshima Island (Japan) critiques the heritage–SDG link on…",
+ o:["Gender inequality","Racism and xenophobia","Western worldview","Tourism pressure"],
+ w:["That's Aalst Carnival.","That's Yap and Watene 2019.","That's Skellig Michael."],
+ e:"GENDER: Okinoshima has exclusionary practices (women barred) — Labadi 2022. Heritage can conflict with SDG 5."},
+{l:5,t:"mc",q:"Yap and Watene (2019) critique the SDGs because…",
+ o:["They rest on a Western worldview","They ignore climate change entirely","They exclude cultural tourism targets","They are legally binding on all states"],
+ w:["Climate is in the SDGs.","Tourism is in Goals 8 and 12.","They aren't binding."],
+ e:"SDGs rest on a WESTERN worldview (capitalism, modernity); targets and monitoring may not suit Indigenous communities."},
+{l:5,t:"mc",q:"Mijikenda Kaya Forests are in…",
+ o:["Kenya","Tanzania","Botswana","Malawi"],
+ w:["Tanzania was the home of Kilimanjaro and the Makonde mask, not the Kaya forests.", "Botswana is home to the Okavango Delta (criterion x).", "Malawi wasn't mentioned in the lecture."],
+ e:"KENYA. A World Heritage site whose Mijikenda knowledge is on the ICH Urgent Safeguarding list — tangible and intangible heritage together."},
+
+// ===== L6 Public archaeology =====
+{l:6,t:"mc",q:"Who gave the Public Archaeology lecture?",
+ o:["Dr Neil Carlin","Prof. Tadhg O'Keeffe","Dr Helen Lewis","Dr Victor Paz"],
+ w:["O'Keeffe gave multicultural heritages (L13).","Lewis co-presented El Nido (L13).","Paz co-presented El Nido (L13)."],
+ e:"DR NEIL CARLIN gave Public Archaeology: who is archaeology for, the deficit vs multiple perspectives models, the four thresholds of participation and Irish examples (Historic Graves, BARS, Swords Castle)."},
+{l:6,t:"mc",q:"Palmer (Council of Europe) argued heritage is…",
+ o:["Vitally about the present and future","Mainly about understanding the past","Best left to trained professionals","Mainly a resource for national tourism"],
+ w:["Palmer argued the OPPOSITE — heritage is not only about the past.", "Palmer stressed heritage linked to ongoing life, not expert control.", "Palmer didn't frame heritage mainly as a tourism resource."],
+ e:"Palmer: heritage is vitally about the PRESENT and FUTURE; heritage disjoined from ongoing life has limited value."},
+{l:6,t:"mc",q:"Who destroyed the Bamiyan Buddhas, and when?",
+ o:["The Taliban, 2001","ISIS, 2015","The Taliban, 1996","Al Qaeda, 2003"],
+ w:["ISIS damaged PALMYRA in 2015 — a different case.", "Right group, wrong year — the Taliban destroyed them in 2001.", "Wrong group and year — it was the Taliban in 2001."],
+ e:"THE TALIBAN, 2001 — 6th-century monumental sculptures. UNESCO called it a 'crime against culture'. Raises 'who owns the past?'"},
+{l:6,t:"fb",q:"Faro Convention (2005): 'We are all heritage ___' (by being human).",a:["experts","expert"],
+ e:"Faro: (1) heritage is everywhere, (2) heritage is for everyone, (3) we are all heritage EXPERTS — people make sense of the past in their own way."},
+{l:6,t:"mc",q:"Which is NOT a Faro Convention principle?",
+ o:["Heritage is defined by experts","Heritage is everywhere","Heritage is for everyone","We are all experts on heritage"],
+ w:["This IS Faro principle 1.", "This IS Faro principle 2.", "This IS Faro principle 3."],
+ e:"Faro REJECTS expert-only definitions. Its three principles democratise heritage."},
+{l:6,t:"mc",q:"The DEFICIT model views the public as…",
+ o:["Ignorant and in need of correction","Holders of valid needs and views","Co-producers of new knowledge","The legal owners of the past"],
+ w:["That's the MULTIPLE PERSPECTIVES model's view of the public.", "That's the dialogic/co-creation approach, the opposite of deficit.", "Neither model treats the public as legal owners of the past."],
+ e:"DEFICIT: public as deficient/misguided ('ignorant masses'); aim is to educate, correct the 'lunatic fringe' and build confidence in professionals."},
+{l:6,t:"mc",q:"The MULTIPLE PERSPECTIVES model rests on…",
+ o:["Constructivism","Positivism","Authoritative expertise","Diffusionism"],
+ w:["Positivism (one objective truth) is closer to the deficit model's thinking.", "Authoritative expert knowledge is the DEFICIT model's theory.", "Diffusionism is an old theory of cultural spread, not a public-engagement model."],
+ e:"CONSTRUCTIVIST theory: meaning is built through experience, no absolute truth claims (Smardz 2007). Risk: extreme relativism."},
+{l:6,t:"fb",q:"'Dissonant heritage' (different groups hold different stories) comes from Tunbridge and ___ (1996).",a:["ashworth"],
+ e:"Tunbridge and ASHWORTH 1996 — groups hold conflicting heritage narratives."},
+{l:6,t:"mc",q:"Threshold 4 of public participation is…",
+ o:["CBPR, with public control and publishing rights","Outreach events, school visits and open days","Public watching on TV with no real input","Active participation, professionally led"],
+ w:["That's threshold 1 — the most superficial level.", "That's threshold 2 — the public watches but doesn't contribute.", "That's threshold 3 — real participation, but professionals design and publish it."],
+ e:"Threshold 4 = Community-Based Participatory Research: public controls most planning/running in partnership with professionals and KEEPS the right to publish."},
+{l:6,t:"mc",q:"Threshold 2 of public participation is…",
+ o:["Public watching with no input","Outreach events and open days","CBPR, with public control","Active participation, professionally led"],
+ w:["That's threshold 1 — outreach and open days.", "That's threshold 4 — the deepest level.", "That's threshold 3 — real participation, but professionals design and publish it."],
+ e:"Threshold 2: archaeology in the PUBLIC EYE (TV, media) with NO public intellectual or labour input. Order: outreach → public eye → active but professional → CBPR."},
+{l:6,t:"mc",q:"Faulkner (2000) called for…",
+ o:["'Archaeology from below'","The deficit model of outreach","'Preservation by record'","'Heritage from above'"],
+ w:["'Preservation by record' is about recording sites before loss (e.g. CHERISH), not Faulkner.", "Faulkner argued the reverse — bottom-up, not 'from above'.", "'Heritage from above' is the reverse of his idea."],
+ e:"'ARCHAEOLOGY FROM BELOW': community-rooted fieldwork, open to volunteers, non-exclusive and non-hierarchical."},
+{l:6,t:"mc",q:"Historic Graves involved…",
+ o:["Communities surveying graveyards by smartphone","Kite aerial photography and geophysics","Community excavation at Swords Castle","Drone recording of an eroding coastal fort"],
+ w:["That's BARS (Balla).","That's 'Digging History'.","That's Dunbeg/CHERISH."],
+ e:"HISTORIC GRAVES: communities trained to survey graveyards with cameras and smartphones. Other Irish examples: BARS (kites, geophysics), Swords Castle 'Digging History'."},
+{l:6,t:"tf",q:"Most archaeologists think every view of the past is equally valid.",a:false,
+ e:"False. Most reject extreme relativism. Middle ground: agree core issues, allow alternative interpretations of aspects."},
+{l:6,t:"mc",q:"The museum shift described in the lecture is from…",
+ o:["Education to learning and co-creation","Co-creation to expert education","Visitor agenda to institutional agenda","Consulting to simply telling"],
+ w:["Reversed — the shift is TOWARDS co-creation.", "Reversed — the shift is TOWARDS the visitor's agenda.", "Reversed — the shift is from telling TO consulting and co-producing."],
+ e:"From institutional to VISITOR agenda; 'education' to 'LEARNING' and co-creation; telling → involving, consulting, co-producing."},
+
+// ===== L7 Indigenous archaeologies & NAGPRA =====
+{l:7,t:"mc",q:"'Official heritage' is…",
+ o:["Heritage sanctioned by those with power","Heritage recognised only by communities","Intangible heritage on UNESCO lists","Any archaeological site found"],
+ w:["Community recognition describes UNOFFICIAL or ICH heritage, not official heritage.", "UNESCO ICH lists aren't the definition of official heritage.", "An archaeological find isn't automatically heritage — it needs recognised value."],
+ e:"OFFICIAL heritage is sanctioned by groups with POLITICAL POWER (e.g. states); UNOFFICIAL heritage is everything else."},
+{l:7,t:"mc",q:"In the four stages by which archaeology becomes heritage, stage 3 is…",
+ o:["Revalorisation","Commodification","Archaeological recognition","Heritage designation"],
+ w:["Commodification is stage 4 — opening the site to the public.", "Archaeological recognition is stage 1.", "Stating heritage value (e.g. listing) is stage 2."],
+ e:"(1) archaeological value recognised → (2) heritage value stated (listing) → (3) REVALORISATION (site prepared for visitors) → (4) commodification (opened to the public)."},
+{l:7,t:"mc",q:"Indigenous archaeologies arose from…",
+ o:["Indigenous criticism of excavation and display","UNESCO's 1972 World Heritage Convention","Museum funding cuts in the 1990s recession","The Council of Europe's Faro Convention"],
+ w:["The 1972 Convention is about World Heritage sites, not Indigenous critique.", "Funding cuts weren't the origin; Indigenous critique was.", "Faro (2005) came much later and is European."],
+ e:"Indigenous Peoples' CRITICISM of excavation, display and collection of their heritage (Atalay 2006). It offers counter-narratives to colonial interpretations and empowerment (Colwell-Chanthaphonh et al. 2010)."},
+{l:7,t:"mc",q:"NAGPRA was passed in…",
+ o:["1990","1976","1985","1996"],
+ w:["1976 = Iowa state law.","1985 = NCAI–Smithsonian agreement.","1996 = Kennewick Man found."],
+ e:"NAGPRA: 1990 (USA). Sequence: 1971 Iowa City → 1976 Iowa law → 1985 Smithsonian inventory → 1990 NAGPRA."},
+{l:7,t:"fb",q:"NAGPRA = Native American Graves Protection and ___ Act.",a:["repatriation"],
+ e:"Native American Graves Protection and REPATRIATION Act (1990). The name tells you its two jobs: PROTECT graves on federal/tribal land, and REPATRIATE remains and cultural items held by federally funded institutions to descendants and tribes."},
+{l:7,t:"mc",q:"NAGPRA applies to…",
+ o:["Federally funded institutions and federal lands","Only private collectors of Native artefacts","Only the Smithsonian and its collections","Every museum worldwide holding Native items"],
+ w:["Private collections are affected, but the core is federal funding.","It applies to almost all US museums/universities.","Abroad is only partly covered (STOP Act loophole)."],
+ e:"All institutions receiving FEDERAL FUNDING must repatriate; all finds on FEDERAL LANDS must be repatriated."},
+{l:7,t:"mc",q:"What happened in Iowa City in 1971?",
+ o:["Native remains sent to a museum, white remains reburied","Kennewick Man found by students on a riverbank","A museum refused a tribe's request for return","The Smithsonian agreed to inventory its remains"],
+ w:["1996, Washington.","Not the event.","1985."],
+ e:"Highway construction found 26 Caucasian skeletons (reburied in coffins) and an Indigenous woman and baby (sent to a museum). This unequal treatment sparked the movement."},
+{l:7,t:"mc",q:"Who pushed for the 1976 Iowa law protecting Native graves?",
+ o:["Maria Pearson","Douglas Owsley","Cleve Jones","Sonya Atalay"],
+ w:["Owsley sued against repatriation.","NAMES Quilt.","Atalay wrote on Indigenous archaeology."],
+ e:"MARIA PEARSON (Yankton Dakota) — Iowa's 1976 law was landmark legislation."},
+{l:7,t:"mc",q:"What 1985 agreement became NAGPRA's foundation?",
+ o:["NCAI–Smithsonian remains inventory","Iowa state graves protection law","Treaty of Dancing Rabbit Creek","UNIDROIT convention on stolen objects"],
+ w:["1976.","1830, Choctaw removal.","1995, international."],
+ e:"1985: NCAI and the SMITHSONIAN agreed to inventory ancestral remains — the foundation of NAGPRA."},
+{l:7,t:"mc",q:"NAGPRA's scientific-study exception: remains must be returned within…",
+ o:["90 days of the study","30 days of the study","6 months of the study","1 year of the study"],
+ w:["Too short — remains can be kept until a study ends, then returned within 90 days.", "Too long — the deadline is 90 days.", "Too long — the deadline is 90 days."],
+ e:"Remains 'indispensable for completion of a specific scientific study' of major US benefit can be kept, then returned within 90 DAYS. Other exception: multiple claimants."},
+{l:7,t:"tf",q:"Under NAGPRA's principle, conservation or reburial is for archaeologists to decide.",a:false,
+ e:"False. Protection is paramount, and conservation or reburial is for NATIVE PEOPLES to decide."},
+{l:7,t:"mc",q:"Which law addressed NAGPRA's international loophole?",
+ o:["2019 STOP Act","1983 CPIA","1995 UNIDROIT","2017 Nicosia"],
+ w:["Implements UNESCO 1970.","International treaty on stolen objects.","Council of Europe trafficking treaty."],
+ e:"The 2019 STOP Act (Safeguard Tribal Objects of Patrimony) targets the international loophole — Native items exported and sold abroad, outside NAGPRA's domestic reach. Other NAGPRA problems: bad faith, 'proof' of native status, refusal for research/teaching, failure to prosecute."},
+{l:7,t:"mc",q:"Kennewick Man was found in…",
+ o:["1996, Columbia River","1996, Iowa City","1971, Columbia River","2015, Columbia River"],
+ w:["Right year, wrong place — Iowa City was the 1971 highway discovery.", "Right place, wrong year — he was found in 1996.", "2015 was the DNA result, not the discovery."],
+ e:"28 July 1996, Columbia River, Kennewick, Washington. Over 9,000 years old; stone point in pelvis; intentionally buried."},
+{l:7,t:"mc",q:"Who sued to stop Kennewick Man's repatriation?",
+ o:["Eight scientists","Five tribes","Army Corps of Engineers","Copenhagen geneticists"],
+ w:["The tribes CLAIMED him.","They controlled the land.","They resolved the case in 2015."],
+ e:"EIGHT archaeologists and physical anthropologists sued (1996). Courts rejected the Secretary of the Interior's affiliation finding."},
+{l:7,t:"mc",q:"Douglas Owsley (2014) argued Kennewick Man was closer to…",
+ o:["Polynesians and Ainu","Modern Europeans","Modern Native Americans","Siberian peoples"],
+ w:["Owsley didn't claim European links — he argued circum-Pacific.", "That was what the 2015 DNA PROVED — the opposite of Owsley's claim.", "Owsley named Polynesians and the Ainu, not Siberians."],
+ e:"Owsley (Smithsonian, a plaintiff) used craniofacial measurements to argue circum-Pacific affinity (Polynesian, Ainu). DNA later disproved it."},
+{l:7,t:"mc",q:"What resolved the Kennewick case in 2015?",
+ o:["Genome showed Native American ancestry","Court ruled in favour of the scientists","Radiocarbon dating proved his age","Skull study confirmed Ainu links"],
+ w:["The science, not a court, settled it.","Age wasn't the dispute.","The opposite — skull fit Native American range."],
+ e:"University of Copenhagen sequenced his GENOME (Nature): closest to modern Native Americans, near the Colville. Reburied 2017."},
+{l:7,t:"mc",q:"Kennewick Man was reburied in…",
+ o:["2017","2015","2014","2019"],
+ w:["2015 was the Copenhagen DNA result.", "2014 was Owsley's skull study.", "2019 is the STOP Act year."],
+ e:"2017, on the Columbia Plateau, by Umatilla, Yakama, Nez Perce, Colville and Wanapum."},
+{l:7,t:"mc",q:"The Choctaw Nation donated famine relief to Ireland in…",
+ o:["1847","1845","1830","1851"],
+ w:["1845 is when the Famine began; the donation came in 1847.", "1830 is the Treaty of Dancing Rabbit Creek (Choctaw removal).", "Too late — the donation was 1847."],
+ e:"1847 — commemorated by Kindred Spirits in Midleton, Co. Cork."},
+
+// ===== L8 Cultural landscapes =====
+{l:8,t:"mc",q:"The nature/culture split was popularised during…",
+ o:["The European Enlightenment","The Industrial Revolution","The Italian Renaissance","The Romantic era"],
+ w:["The lecture dated the split to the Enlightenment, not industrialisation.", "Too early — the lecture said Enlightenment (17th–early 19th c.).", "Romanticism came after; the lecture named the Enlightenment."],
+ e:"The ENLIGHTENMENT (c. 17th–early 19th c.) separated nature and culture — leading to 'pristine wilderness' ideas linked to settler colonialism."},
+{l:8,t:"mc",q:"The idea of 'pristine wilderness' is linked to…",
+ o:["Settler colonialism","Ecomuseums","Geoparks","Cultural landscapes"],
+ w:["Ecomuseums link people and place.","Geoparks involve communities.","Cultural landscapes reject the split."],
+ e:"'Pristine wilderness' treats protected areas as land without people — linked to SETTLER COLONIALISM and removal of Indigenous Peoples (e.g. Wood Buffalo)."},
+{l:8,t:"mc",q:"World Heritage cultural landscapes were formally recognised in…",
+ o:["1992","1972","1993","2003"],
+ w:["1972 is the Convention itself — the category came 20 years later.", "1993 is when Tongariro was inscribed as a cultural landscape.", "2003 is the Intangible Heritage Convention."],
+ e:"1992, by the World Heritage Committee, as 'combined works of nature and man'."},
+{l:8,t:"mc",q:"The Persian Garden (Iran) is which landscape type?",
+ o:["Clearly defined","Organically evolved – continuing","Organically evolved – relict","Associative"],
+ w:["Lake District.","St Kilda.","Writing-on-Stone."],
+ e:"CLEARLY DEFINED (intentionally designed): 9 gardens with Chahar Bagh four-quadrant layout reflecting cosmic order."},
+{l:8,t:"mc",q:"The English Lake District is which landscape type?",
+ o:["Organically evolved – continuing","Organically evolved – relict","Clearly defined","Associative"],
+ w:["St Kilda.","Persian Garden.","Writing-on-Stone."],
+ e:"CONTINUING: agro-pastoral farming (Herdwick sheep) still active; artists/writers led to the National Trust; threats: fell erosion, Covid tourism."},
+{l:8,t:"mc",q:"St Kilda (Scotland) is which landscape type?",
+ o:["Organically evolved – relict","Organically evolved – continuing","Clearly defined","Associative"],
+ w:["Lake District.","Persian Garden.","Writing-on-Stone."],
+ e:"RELICT (fossil): human interaction ENDED c.1930 but features remain. Also a mixed site."},
+{l:8,t:"mc",q:"Writing-on-Stone / Aisinai'pi (Alberta) is which landscape type?",
+ o:["Associative","Organically evolved – relict","Organically evolved – continuing","Clearly defined"],
+ w:["St Kilda.","Lake District.","Persian Garden."],
+ e:"ASSOCIATIVE: sacred to the Blackfoot; religious/cultural associations with nature. Pictographs/petroglyphs from c. 4,500 years ago."},
+{l:8,t:"tf",q:"The Lake District's artists and writers helped lead to the founding of the UK National Trust.",a:true,
+ e:"True. 18th-century artists and writers celebrated the Lake District, and that cultural attention helped lead to the UK National Trust. It's a CONTINUING cultural landscape — Herdwick sheep farming on the commons is still active — threatened by fell erosion and Covid-era domestic tourism."},
+{l:8,t:"mc",q:"The UNESCO Global Geoparks programme started in…",
+ o:["2015","2005","2023","1992"],
+ w:["Too early — the programme began in 2015.", "2023 is when Mourne Gullion Strangford was designated.", "1992 is when cultural landscapes were recognised."],
+ e:"2015; 200+ geoparks; bottom-up governance combining conservation, education and sustainable development."},
+{l:8,t:"mc",q:"Mourne Gullion Strangford Geopark was designated in…",
+ o:["2023","2015","2021","2019"],
+ w:["2015 is when the Geoparks PROGRAMME began.", "2021 was the 'Territory of Resilience' Geoparks theme.", "Close, but it was designated in 2023."],
+ e:"2023. Marks the closing of the Iapetus Ocean (~400 Ma); glaciers carved Carlingford Lough (~27,000 years ago)."},
+{l:8,t:"mc",q:"Mourne Gullion Strangford marks the closing of which ocean?",
+ o:["Iapetus","Tethys","Rheic","Panthalassa"],
+ w:["Tethys wasn't mentioned — the lecture named Iapetus.", "The Rheic wasn't mentioned — it was Iapetus.", "Panthalassa wasn't mentioned — it was Iapetus."],
+ e:"The IAPETUS Ocean closed c. 400 million years ago, joining the land that became Ireland. Later, ice-age glaciers carved Carlingford Lough (~27,000 years ago), and people have lived there ~7,000 years — geology, landscape and community together, which is the geopark idea."},
+{l:8,t:"mc",q:"Ecomuseums evolved in…",
+ o:["France, 1960s–70s","Britain, 1970s–80s","Canada, 1960s–70s","Scandinavia, 1950s"],
+ w:["Wrong country — ecomuseums came from France.", "Wrong country — ecomuseums came from France.", "Wrong place and time — France, 1960s–70s."],
+ e:"FRANCE, 1960s–70s — challenging centralised museums and responding to environmental awareness (Davis 2011)."},
+{l:8,t:"mc",q:"Te Fare Natura Ecomuseum is in…",
+ o:["Moorea, French Polynesia","Palawan, Philippines","Bali, Indonesia","Tahiti, French Polynesia"],
+ w:["Palawan is the El Nido case study (L13).", "Bali is the Subak cultural landscape (L5).", "Right territory, wrong island — it's on Moorea."],
+ e:"MOOREA (2012): links Polynesian culture and biodiversity; Indigenous reclamation; cultural resilience supports climate resilience."},
+{l:8,t:"mc",q:"Pretty et al. (2009) argued biological and cultural diversity…",
+ o:["Face the same threats","Face unrelated threats","Are threatened by climate only","Are protected by geoparks"],
+ w:["The opposite — they argued the threats are the SAME.", "Too narrow — they listed environmental, economic and political threats.", "They didn't make that claim."],
+ e:"SAME threats: environmental destruction, capitalist homogenisation, state territorialisation/assimilation tied to colonialism."},
+
+// ===== L9 Museums =====
+{l:9,t:"mc",q:"The 'modern' museum developed from…",
+ o:["Cabinets of curiosity","Medieval monastery libraries","Ecomuseums in France","Royal military armouries"],
+ w:["The lecture traced museums to private collectors, not monasteries.", "Ecomuseums are a 1960s–70s challenge to traditional museums.", "The lecture didn't mention armouries."],
+ e:"Wealthy collectors' CABINETS OF CURIOSITY in 16th–17th century Europe."},
+{l:9,t:"mc",q:"The British Museum was founded in…",
+ o:["1753","1801","1816","1857"],
+ w:["1801 is when Elgin shipped the Parthenon friezes.", "1816 is when Parliament found Elgin's acquisition legal.", "1857 is when Dublin's Natural History museum opened."],
+ e:"1753, built on Hans Sloane's collection — an example of the modern museum growing out of private collecting (cabinets of curiosity). It later received the Elgin Marbles (1801) and is protected by the 1963 British Museum Act."},
+{l:9,t:"mc",q:"The Dublin museum was renamed the National Museum of Ireland in…",
+ o:["1921","1877","1890","1997"],
+ w:["1877 is when the Dublin Museum of Science and Art was established.", "1890 is when the Kildare Street museum opened.", "1997 is when Collins Barracks opened."],
+ e:"1921 — the year of Irish independence negotiations, when the museum became the NATIONAL Museum of Ireland. Timeline: 1877 Dublin Museum of Science and Art established by Act → 1890 Kildare Street opens → 1921 renamed NMI."},
+{l:9,t:"mc",q:"NMI – Decorative Arts and History is at…",
+ o:["Collins Barracks (1997)","Kildare Street (1890)","Country Life (2001)","Merrion Street (1857)"],
+ w:["Kildare Street (1890) houses Archaeology.", "Country Life (2001) is the Mayo branch.", "Merrion Street (1857) is Natural History."],
+ e:"COLLINS BARRACKS, opened 1997. NMI branches: Archaeology (Kildare St, 1890), Decorative Arts & History (Collins Barracks, 1997), Country Life (Mayo, 2001), Natural History (Merrion St, 1857)."},
+{l:9,t:"mc",q:"The new ICOM Code of Ethics was published in…",
+ o:["2026","2023","2019","2015"],
+ w:["2023 is when Ireland set up its restitution advisory committee.", "Not the date — the new code is 2026.", "Not the date — the new code is 2026."],
+ e:"2026 — together with a new museum definition: not-for-profit, permanent, in the service of society; researches, collects, conserves, interprets and exhibits tangible AND intangible heritage; inclusive, sustainable, ethical, with community participation."},
+{l:9,t:"tf",q:"ICOM defines a museum as a not-for-profit, permanent institution in the service of society.",a:true,
+ e:"True — also open, accessible, inclusive, sustainable, ethical and participatory."},
+{l:9,t:"mc",q:"Museum climate example with a living roof and indoor rainforest:",
+ o:["California Academy of Sciences","Natural History Museum, London","Smithsonian Natural History","Eden Project, Cornwall"],
+ w:["Not the lecture's example — no living roof was mentioned for it.","The Smithsonian appeared in the NAGPRA lecture (1985 inventory), not as the climate example.","Has biomes, but wasn't the museum used in the lecture."],
+ e:"The CALIFORNIA ACADEMY OF SCIENCES (living roof, indoor rainforest) was the example of museums as sites for climate education, engagement, action and research. The UNFCCC recognises museums' role in public climate education."},
+{l:9,t:"mc",q:"Restitution of human remains is a key principle of…",
+ o:["UN Declaration on the Rights of Indigenous Peoples","UNESCO Convention on Cultural Diversity","1954 Hague Convention and Protocols","1964 Venice Charter on monument restoration"],
+ w:["The 2005 diversity convention is about cultural expressions, not remains.","Hague is about cultural property in armed conflict.","Venice is a conservation/restoration charter for monuments."],
+ e:"Restitution of human remains (Ancestors) is a key principle of UNDRIP. ICOM adds that where remains have continuing cultural/spiritual importance, museums should consider restricted use or repatriation, decided WITH descendant communities. NMI has its own human remains policy; the US equivalent is NAGPRA."},
+{l:9,t:"mc",q:"The National Maritime Museum's Atlantic Worlds gallery (2021) is an example of…",
+ o:["The dialogic model: co-creation of knowledge","The deficit model: correcting public errors","Repatriation of slave-trade artefacts","A climate-education partnership with schools"],
+ w:["The deficit model is one-way expert-to-public; this was two-way.","No objects were returned; it was about interpretation.","The gallery is on the transatlantic slave trade, not climate."],
+ e:"On International Slavery Remembrance Day 2021, young people interrogated the slave-trade gallery with poetry and audio responses. That's the DIALOGIC model — the public helps create meaning — part of the shift from top-down education to participation."},
+{l:9,t:"mc",q:"Lord Elgin shipped the Parthenon friezes to the UK in…",
+ o:["1801","1816","1753","1832"],
+ w:["1816 is when Parliament found the acquisition legal.","1753 is when the British Museum was founded.","Not a date in the lecture."],
+ e:"1801 — Elgin claimed Ottoman permission. Greece argues the Ottomans were an occupying power without legitimacy to give it. In 1816 the UK Parliament found the acquisition legal."},
+{l:9,t:"mc",q:"Which law prevents the British Museum removing objects except in limited cases?",
+ o:["1963 British Museum Act","1816 Act of Parliament","1970 UNESCO Convention","1983 Cultural Property Act"],
+ w:["The 1816 decision found the acquisition legal; it isn't the removal ban.","The 1970 Convention isn't retroactive, so it doesn't bind here.","The 1983 CPIA is US law implementing the 1970 Convention."],
+ e:"The 1963 BRITISH MUSEUM ACT bars removal of objects except in limited circumstances. The Museum isn't a government body, so the government can't simply order a return — a key legal obstacle for Greece."},
+{l:9,t:"mc",q:"Why doesn't the UNESCO 1970 Convention apply to the Elgin Marbles?",
+ o:["It is not retroactive","Greece never ratified it","It only covers archaeological finds","The UK opted out of museum cases"],
+ w:["Not the reason given.","Not true — it covers listed cultural property broadly.","No such opt-out."],
+ e:"The 1970 Convention is NOT RETROACTIVE: it doesn't apply to objects removed before it came into force. The Marbles left in 1801. This 'limits of law' point also explains why the Makonde mask was handled by diplomacy."},
+{l:9,t:"mc",q:"Ireland's Advisory Committee on Restitution and Repatriation of Cultural Heritage was set up in…",
+ o:["2023","2018","2026","2021"],
+ w:["2018 is when Ireland ratified the 1954 Hague Convention.","2026 is the new ICOM Code of Ethics.","2021 is the Atlantic Worlds co-creation project."],
+ e:"2023 — Ireland's own restitution advisory body, showing the repatriation debate is live here too."},
+{l:9,t:"mc",q:"Harrison (2012) described a shift from ___ heritage to ___ heritage.",
+ o:["canonical → representative","representative → canonical","national → universal","tangible → intangible"],
+ w:["Reversed — the shift is AWAY from the canon.","Not Harrison's phrasing.","Related trend, but not Harrison's terms."],
+ e:"From CANONICAL (the 'great works' chosen by elites) to REPRESENTATIVE heritage that reflects ordinary lives and popular culture — e.g. the NAMES AIDS Quilt. Interpretation can include or exclude, and meaning comes from present and future contexts too."},
+{l:9,t:"mc",q:"The NAMES AIDS Memorial Quilt was the idea of…",
+ o:["Cleve Jones","Maria Pearson","Hans Sloane","Ittai Gradel"],
+ w:["Pearson pushed Iowa's 1976 Native graves law.","Sloane's collection founded the British Museum (1753).","Gradel warned about the British Museum thefts."],
+ e:"CLEVE JONES. First displayed 1987 (c. 2,000 panels, National Mall); now 50,000 panels, 54 tons, stored in San Francisco. An example of representative heritage and objects carrying intangible, emotional value."},
+{l:9,t:"fb",q:"International Coalition of Sites of ___.",a:["conscience"],
+ e:"Sites of CONSCIENCE: places of memory (historic sites, museums, memorials) that prevent erasure in order to foster more just and humane societies — e.g. Alcatraz, Kilmainham Gaol. Key for 'difficult heritage' essays."},
+{l:9,t:"mc",q:"The Native American occupation of Alcatraz lasted…",
+ o:["19 months (1969–71)","29 years (1934–63)","19 months (1963–65)","9 months (1970–71)"],
+ w:["1934–63 was its period as a federal prison.","Wrong years — it began after the prison closed.","Too short and wrong dates."],
+ e:"19 MONTHS, 1969–71, asserting Native rights and self-determination. So Alcatraz carries several layers: prison history (audio tour of prisoners' tales) AND Indigenous activism."},
+{l:9,t:"mc",q:"Kilmainham Gaol's 2019 exhibition 'Living Inside' focused on…",
+ o:["The 1970s Prisoners' Rights Organisation","Leaders executed after the 1916 Rising","Prisoners held there during the Famine","Women prisoners held in the Civil War"],
+ w:["Kilmainham is famous for 1916, but that wasn't this exhibition.","Not the exhibition's topic.","Not the exhibition's topic."],
+ e:"'Living Inside' presented the 1970s PRISONERS' RIGHTS ORGANISATION, showing prisoners as people with rights. Kilmainham (founded 1796) usually tells the independence story; this gave marginalised groups a voice."},
+
+// ===== L10 Climate change =====
+{l:10,t:"mc",q:"Which definition says climate change is attributed to HUMAN activity (on top of natural variability)?",
+ o:["UNFCCC","IPCC","IUCN","UNESCO"],
+ w:["The IPCC counts ANY change, natural or human.","IUCN gives protected-area guidance, not this definition.","UNESCO has a climate policy but not this definition."],
+ e:"UNFCCC: change attributed directly or indirectly to HUMAN ACTIVITY that alters the global atmosphere, on top of natural variability. IPCC: any change over time, natural or human. Cause: greenhouse gases trap heat by absorbing infrared radiation."},
+{l:10,t:"mc",q:"Climate (as opposed to weather) is a statistical description over…",
+ o:["A few decades","A single year","One season","A few days"],
+ w:["Too short — a single year is still weather variability.", "Too short — climate needs decades of data.", "A few days is WEATHER."],
+ e:"WEATHER = the atmosphere at one moment. CLIMATE = statistical description of weather over a period, usually A FEW DECADES, including extremes."},
+{l:10,t:"mc",q:"A 'stressor' is…",
+ o:["A non-climate trend that raises vulnerability","A potential climate event that may cause harm","A sudden extreme weather event","A slow climate trend such as sea rise"],
+ w:["That's a HAZARD.","That's an ACUTE hazard.","That's a CHRONIC hazard."],
+ e:"HAZARD = potential natural or human-induced event that may harm the system. STRESSOR = an event or trend that raises vulnerability but ISN'T itself climate-related (e.g. tourism pressure, poor past repairs like Tarxien's cement)."},
+{l:10,t:"mc",q:"Which is a CHRONIC hazard?",
+ o:["Sea level rise","River flood","Wildfire","Heat wave"],
+ w:["Floods are sudden — ACUTE.","Wildfires are sudden — ACUTE.","A heat wave is an event — ACUTE (heat STRESS is chronic)."],
+ e:"CHRONIC = slow, long-term trends: sea level rise, ocean acidification, saline intrusion, permafrost thaw, erosion. ACUTE = sudden events: floods, storms, heat waves, landslides, wildfires."},
+{l:10,t:"mc",q:"Which is an ACUTE hazard?",
+ o:["Landslide","Ocean acidification","Permafrost thaw","Saline intrusion"],
+ w:["Slow chemical change — CHRONIC.","Slow warming trend — CHRONIC.","Gradual — CHRONIC."],
+ e:"A LANDSLIDE is a sudden event (solid-mass category). Its chronic counterparts are soil degradation, erosion and solifluction."},
+{l:10,t:"mc",q:"Vatnajökull covers ___ of Iceland and is retreating ___ a year.",
+ o:["14%; 22–55 m","14%; 2–5 m","40%; 22–55 m","8%; 220 m"],
+ w:["Right area, but the retreat is much faster (22–55 m).", "Far too large — it covers 14% of Iceland.", "Both wrong — 14% and 22–55 m a year."],
+ e:"Vatnajökull: 14% of Iceland, Europe's largest ice cap (7,800 km²), retreating 22–55 m a year; 4°C warming would remove nearly all glaciers. Risk: glacial outburst floods. Best response: participatory scenario planning with scientists, not just short-term tourism rerouting."},
+{l:10,t:"mc",q:"Kilimanjaro's ice cap has lost how much of its mass in a century?",
+ o:["82%","28%","62%","92%"],
+ w:["Too low — it's 82%.", "Too low — it's 82%.", "Too high — it's 82%."],
+ e:"82%. This matters because Kilimanjaro was listed under criterion vii for its snow-capped peak and glaciers — the feature that makes it OUV is disappearing. Raises the debate on adapting OUV."},
+{l:10,t:"mc",q:"Chan Chan (Peru) is threatened mainly by…",
+ o:["El Niño rain eroding earthen walls","Sea level rise flooding the site","Glacial outburst floods from melting ice","Wildfires during long dry seasons"],
+ w:["That's Venice's main threat.","That's Vatnajökull.","Not the threat described."],
+ e:"Chan Chan is the largest pre-Columbian EARTHEN city in the Americas. El Niño rain (more frequent since the 1970s) erodes walls through humidity, salt crystallisation and vegetation. Responses: reinforced walls (traditional + modern), roofing, runoff diversion, laser/drone monitoring, training craftsmen, 2021 plan."},
+{l:10,t:"mc",q:"Chan Chan has been on the In Danger list since…",
+ o:["1986","1978","1998","2021"],
+ w:["1978 is when the first sites (e.g. Galapagos) were inscribed.", "Not the date — it was 1986.", "2021 is Chan Chan's management plan."],
+ e:"1986 — inscribed AND placed In Danger the same year."},
+{l:10,t:"mc",q:"What are the drawbacks of Venice's MOSE barrier?",
+ o:["Stagnation risk, high cost, finite lifespan","It makes the city subside faster","It increases groundwater extraction","It blocks all lagoon shipping permanently"],
+ w:["Subsidence was caused by groundwater extraction, not MOSE.","Groundwater extraction was halted, unrelated to MOSE.","It only closes in extreme high water."],
+ e:"MOSE closes the lagoon inlets during extreme high water but risks lagoon STAGNATION, is very COSTLY and has a FINITE LIFESPAN — a technical fix for symptoms. Context: 10 cm natural sinking per century + 10–13 cm from groundwater extraction; 54 cm projected loss by 2100."},
+{l:10,t:"mc",q:"How many of Venice's 10 highest tides (1902–2003) came after 1960?",
+ o:["8","6","4","10"],
+ w:["Too few — it was 8 out of 10.", "Too few — it was 8 out of 10.", "Not all — 8 of the 10."],
+ e:"8 of the 10 highest tides came after 1960 — evidence that flooding is accelerating with subsidence and sea level rise."},
+{l:10,t:"mc",q:"When did Dunbeg Promontory Fort's entrance fully collapse?",
+ o:["2018","2014","2017","1915"],
+ w:["2014's storm collapsed the SOUTH side of the entrance.","2017 is when CHERISH began.","By 1915, 9.5 m more had been lost — but the entrance stood."],
+ e:"2018. Timeline: recorded 1856 → 3 m lost by 1897 → 9.5 m more by 1915 → 2014 storm → 2018 entrance collapse. Coastal erosion makes in situ preservation impossible, so the response is RECORD before it disappears."},
+{l:10,t:"mc",q:"Which project recorded Dunbeg by drone, laser scanner and photogrammetry?",
+ o:["CHERISH (Discovery Programme)","COMPACT (UNESCO WH Centre)","PIPRP (Palawan Project)","BARS (Balla, Co. Mayo)"],
+ w:["COMPACT is UNESCO's community stewardship method.","PIPRP is the Palawan research project (L13).","BARS used kites and geophysics (public archaeology)."],
+ e:"CHERISH (Discovery Programme, from 2017) — 'preservation by record' for sites that can't be saved. Links to May & Cassar's 'which sites do we let go?'"},
+{l:10,t:"mc",q:"Why did flooding at Tarxien Temples (Malta) get worse?",
+ o:["1950s impermeable cement repairs","Glacial meltwater from the mountains","Heavy tourist footfall compacting soil","El Niño storms in the Mediterranean"],
+ w:["No glaciers in Malta.","Not the cause given.","El Niño affects the Pacific (Chan Chan)."],
+ e:"1950s IMPERMEABLE CEMENT repairs trapped water (up to 30 cm inside). A lesson that improper past 'adaptation' damages heritage. Tent-like shelters were built in 2015 — but shelters raise questions: symptom vs cause, condensation, microclimate, setting and authenticity."},
+{l:10,t:"fb",q:"Risk = Impact × ___.",a:["likelihood"],
+ e:"Risk = Impact × LIKELIHOOD, each on a 1–5 scale. So a likely but minor threat and an unlikely but catastrophic one can score similarly — useful for ranking threats (Monasterboice example)."},
+{l:10,t:"mc",q:"On the 1–5 likelihood scale, 3 means…",
+ o:["May occur occasionally","Will probably occur regularly","Do not expect it to happen","Likely to occur regularly or always"],
+ w:["That's 4.","That's 2.","That's 5."],
+ e:"1 never; 2 don't expect; 3 MAY OCCUR OCCASIONALLY; 4 will probably occur regularly; 5 likely regularly/always."},
+{l:10,t:"mc",q:"On the 1–5 impact scale, 5 means…",
+ o:["Major deterioration, irrecoverable loss","Significant loss, monument unstable","Minor loss of fabric or surface","Gradual attrition, but recoverable"],
+ w:["That's 4.","That's 3.","That's 2."],
+ e:"1 no alteration; 2 gradual, recoverable; 3 minor loss; 4 significant loss/unstable; 5 MAJOR, IRRECOVERABLE LOSS."},
+{l:10,t:"mc",q:"The risk assessment worked example was…",
+ o:["Monasterboice high crosses","Clonmacnoise high crosses, Offaly","Newgrange passage tomb","Glendalough round tower"],
+ w:["Clonmacnoise wasn't the example — it was Monasterboice.", "Newgrange was an essay example, not the risk exercise.", "Glendalough wasn't in the lecture."],
+ e:"MONASTERBOICE: (A) biodeterioration (algae), (B) erosion from wind, rain and moisture, (C) storm structural damage — each scored for impact × likelihood. Irish high crosses also raised the shelter debate."},
+{l:10,t:"mc",q:"Ok was…",
+ o:["First Icelandic glacier to lose glacier status","Europe's largest ice cap, 14% of Iceland","A glacial outburst flood on Vatnajökull","A Norwegian fishing settlement on Vega"],
+ w:["That's Vatnajökull.","Not a flood.","That's the Vega Archipelago idea (criterion v)."],
+ e:"OK was the first Icelandic glacier to lose glacier status; a memorial marks it — climate loss itself becoming heritage. Ties to the debate on managing irreversible loss."},
+{l:10,t:"mc",q:"The UNESCO World Heritage Climate Action Policy was adopted in…",
+ o:["2023","2015","2019","2025"],
+ w:["2015 is the Paris Agreement.","2019 is Ireland's first sectoral adaptation plan.","2025 is Ireland's new adaptation plan."],
+ e:"2023. Other frameworks: UNFCCC (1994), Paris (2015), Ireland's Built & Archaeological Heritage Adaptation Plan (2019, new 2025), IPCC reports, Climate Vulnerability Index."},
+
+// ===== L11 Conflict & Blue Shield =====
+{l:11,t:"fb",q:"1954 Hague preamble: damage to cultural property belonging to any people whatsoever means damage to the cultural heritage of all ___.",a:["mankind","humankind","humanity"],
+ e:"'…of all MANKIND.' The universality principle: destroying one people's heritage harms everyone — the same logic as World Heritage OUV and UNESCO's response to Bamiyan."},
+{l:11,t:"mc",q:"Who conquered Babylon in 539 BC but restored its temples?",
+ o:["Cyrus the Great","Darius the Great","Alexander the Great","Nebuchadnezzar II"],
+ w:["Later Persian king; not the example.","Conquered Babylon later (331 BC); not the example.","He was a Babylonian king, not the conqueror."],
+ e:"CYRUS THE GREAT returned sacred images and restored walls and temples rather than destroying them (recorded on the Cyrus Cylinder, found 1879) — an ancient precedent for protecting heritage in war."},
+{l:11,t:"mc",q:"Polybius criticised Roman plundering of art at…",
+ o:["Syracuse","Carthage","Corinth","Athens"],
+ w:["Carthage wasn't the example — Polybius wrote about Syracuse.", "Corinth wasn't the example — it was Syracuse.", "Athens wasn't the example — it was Syracuse."],
+ e:"SYRACUSE (Histories, Book 9) — the earliest Greek author to criticise plunder and urge respect for religious property."},
+{l:11,t:"mc",q:"The two core principles of international humanitarian law are…",
+ o:["Proportionality and distinction","Necessity and neutrality","Integrity and authenticity","Restitution and return of property"],
+ w:["Military necessity is a condition, not one of the two core principles.","These are World Heritage tests.","These are illicit-trade terms."],
+ e:"PROPORTIONALITY (only the force needed for the aim) and DISTINCTION (combatants vs civilians — what's a legitimate target). Cultural property protection grows from distinction."},
+{l:11,t:"mc",q:"The first explicit protection of cultural property in war was…",
+ o:["Lieber Code (1863)","Hague Convention (1899)","Roerich Pact (1936)","Hague Convention (1954)"],
+ w:["Came later and built on Lieber.","Later — Banner of Peace.","Much later — the main modern treaty."],
+ e:"The LIEBER CODE (1863, US Civil War), Art. 35: works of art, libraries, scientific collections secured against avoidable injury. Logic: no distinction + no military necessity = deliberate destruction."},
+{l:11,t:"mc",q:"Which first introduced the idea of an emblem to make protected sites visible?",
+ o:["1923 Hague Draft Rules of Aerial Warfare","1863 Lieber Code, Article 35","1907 Hague Convention on Land War","1944 Eisenhower General Order 68"],
+ w:["Lieber protected property but had no emblem.","Before air war made visibility an issue.","Eisenhower's order dealt with military necessity."],
+ e:"Bombing and zeppelins in WWI made old rules inadequate, so the 1923 DRAFT RULES OF AERIAL WARFARE (Art. 25) proposed an EMBLEM visible from the air — the ancestor of the Blue Shield."},
+{l:11,t:"mc",q:"The 1936 Roerich Pact (Treaty of Washington) created…",
+ o:["The 'Banner of Peace'","The Blue Shield emblem","The Monuments Men","The International Register"],
+ w:["The Blue Shield came with the 1954 Convention.","WWII Allied recovery unit.","Part of the 1954 special-protection system."],
+ e:"The 'BANNER OF PEACE', described as a 'Red Cross for cultural heritage'."},
+{l:11,t:"mc",q:"The 1942 Baedeker raids targeted…",
+ o:["British towns with 3-star guidebook entries","German cathedral cities along the Rhine","Italian monasteries and churches in Rome","French national museums in central Paris"],
+ w:["Opposite side — these were German raids on Britain.","Not the raids.","Not the raids."],
+ e:"German reprisal raids on British towns rated three stars in the Baedeker travel guide — heritage deliberately targeted for its cultural value."},
+{l:11,t:"mc",q:"Eisenhower's General Order 68 (1944) said monuments should be respected…",
+ o:["As far as war allows","Without any exception","Only in Allied territory","Only after the war ended"],
+ w:["It allowed military necessity.","It applied in operations, e.g. Italy.","It applied during the war."],
+ e:"Respect monuments AS FAR AS WAR ALLOWS — i.e. MILITARY NECESSITY can override. That tension (necessity vs protection) carries into the 1954 Convention."},
+{l:11,t:"mc",q:"Which is NOT a founder of the Blue Shield?",
+ o:["ICCROM","ICA","ICOM","IFLA"],
+ w:["ICA (archives) IS a founder.", "ICOM (museums) IS a founder.", "IFLA (libraries) IS a founder."],
+ e:"Founders: ICA (archives), ICOM (museums), ICOMOS (monuments & sites), IFLA (libraries). ICCROM is consulted (with UNESCO) but isn't a founder."},
+{l:11,t:"mc",q:"Under the 1954 Convention, special protection immunity is lost if…",
+ o:["The property is used for military purposes","The property is close to a large city","The property is owned by a private person","The property isn't on UNESCO's list"],
+ w:["It must be far from INDUSTRIAL centres/military objectives, not cities.","Ownership doesn't matter.","It's the International Register, not the WH List."],
+ e:"Special protection covers a limited number of very important centres and refuges, far from military objectives, entered on the International Register. Immunity is LOST IF USED MILITARILY."},
+{l:11,t:"mc",q:"The First Protocol (1954) concerns…",
+ o:["Export of property from occupied territory","Protection during internal armed conflicts","Criminal offences for serious violations","Enhanced Protection for key sites"],
+ w:["Internal conflicts were added by the SECOND Protocol (1999).", "Criminal offences came with the SECOND Protocol (1999).", "Enhanced Protection is Art. 12 of the SECOND Protocol (1999)."],
+ e:"First Protocol: PREVENT EXPORT of cultural property from OCCUPIED TERRITORY; objects held in custody returned after hostilities. Described as 'not too popular'."},
+{l:11,t:"mc",q:"The Second Protocol (1999) added…",
+ o:["Internal conflicts, crimes, Enhanced Protection","The Blue Shield emblem for marking sites","Return of exported objects after war ends","Peacetime teaching of rules to armed forces"],
+ w:["Emblem came with the 1954 Convention.","That's the First Protocol.","Peacetime preparation is in the 1954 Convention."],
+ e:"Second Protocol (1999): bans illicit export/transfer, applies to INTERNAL conflicts, requires CRIMINAL OFFENCES, creates ENHANCED PROTECTION (Art. 12)."},
+{l:11,t:"mc",q:"Ireland ratified the 1954 Hague Convention in…",
+ o:["2018","2012","2016","2019"],
+ w:["2012 = Irish Blue Shield recognised as national committee.","2016 = first Blue Shield training with ICCROM.","2019 = first Defence Forces cultural property training."],
+ e:"2018, after lobbying (meetings with the Defence Forces and Foreign Affairs). Irish timeline: committee reconstituted 2010 → recognised 2012 → training 2016 → ratified 2018 → Defence Forces training Nov 2019."},
+
+// ===== L12 Illicit antiquities =====
+{l:12,t:"mc",q:"Why is the cultural goods market called a 'grey' market?",
+ o:["Clean and illicit goods circulate together","It is entirely illegal and kept hidden","Only national governments can trade in it","Prices are never published by dealers"],
+ w:["Then it would be 'black', not grey.","Private dealers and auction houses trade.","Not the meaning."],
+ e:"'GREY' (UNESCO 2017): legal and illicit objects circulate TOGETHER, making them hard to separate. The whole trade is likely only a few hundred million dollars a year, but it can fund terrorism (ISIS, Al Qaeda)."},
+{l:12,t:"mc",q:"RESTITUTION means…",
+ o:["Restoring the situation before a wrongful act","Any return, with no illegality implied","Return to a state at its government's request","Reburial of ancestral remains"],
+ w:["That's RETURN — the neutral term.", "That's REPATRIATION — return to a state.", "Not one of the definitions; reburial relates to NAGPRA."],
+ e:"RESTITUTION = re-establishing the status quo ante after an internationally wrongful act — return of STOLEN or illegally exported property, including to individuals/communities."},
+{l:12,t:"mc",q:"REPATRIATION normally means…",
+ o:["Return to a state at its government's request","Return of stolen goods to individuals","Any return, with no illegality implied","Seizure of trafficked objects at a border"],
+ w:["Returning stolen goods, including to individuals, is RESTITUTION.", "That's RETURN — the neutral term.", "Seizure isn't a return term at all."],
+ e:"REPATRIATION = return, normally to a NATION/STATE at its government's request. In Australian Indigenous contexts it means Ancestral remains and sacred objects (restitution = more secular property)."},
+{l:12,t:"mc",q:"'RETURN' is…",
+ o:["A general term with no illegality implied","Used only for stolen or looted property","Used only for human remains and grave goods","A specific UNESCO legal procedure"],
+ w:["That's restitution.","That's repatriation in Indigenous contexts.","It's a general term."],
+ e:"RETURN is the neutral, general term — no necessary reference to illegality. Useful in essays when you don't want to assume wrongdoing."},
+{l:12,t:"mc",q:"Which is a limit of the UNESCO 1970 Convention?",
+ o:["Not retroactive; State-to-State requests only","Lets private individuals bring cases","Covers uninventoried objects as well","Makes trafficking a criminal offence"],
+ w:["That's UNIDROIT 1995.","That's UNIDROIT 1995 — 1970 needs inventoried property.","That's the Nicosia Convention 2017."],
+ e:"1970 limits: works only via DIPLOMATIC requests between States; NOT RETROACTIVE; covers only INVENTORIED property; States must implement it in domestic law (USA: CPIA 1983)."},
+{l:12,t:"mc",q:"The UNIDROIT 1995 Convention supplements 1970 by…",
+ o:["Letting individuals sue; covering all property","Criminalising theft and illegal excavation","Creating a UN fund to pay for returns","Making the 1970 rules retroactive"],
+ w:["Criminalising trafficking is the Nicosia Convention (2017).", "UNIDROIT didn't create a fund.", "UNIDROIT isn't retroactive either."],
+ e:"UNIDROIT: PRIVATE INDIVIDUALS can bring a case, and it covers ALL cultural property, not just inventoried items."},
+{l:12,t:"mc",q:"The only international treaty on criminalising illicit trafficking of cultural property is…",
+ o:["Nicosia Convention (2017)","UNIDROIT Convention (1995)","UNESCO Convention (1970)","Second Hague Protocol (1999)"],
+ w:["Civil claims, not criminal law.","Prevention and restitution, not criminalisation.","Requires offences in conflict, but isn't the trafficking treaty."],
+ e:"Council of Europe NICOSIA Convention (2017, in force 2022): criminalises theft, unlawful excavation and illegal acquisition; aimed at terrorism and organised crime."},
+{l:12,t:"mc",q:"The Makonde mask was stolen from the National Museum of Tanzania in…",
+ o:["1984","1990","2003","2010"],
+ w:["1990 = Barbier-Mueller Museum alerted.","2003 = Switzerland accepted the 1970 Convention.","2010 = mask returned."],
+ e:"1984 break-in in Dar es Salaam (with 16 other artefacts). Timeline: 1984 theft → 1990 Geneva museum alerted → 2003 Swiss ratification → 2010 return."},
+{l:12,t:"mc",q:"Why couldn't the 1970 Convention be used for the Makonde mask?",
+ o:["Switzerland only accepted it in 2003","Tanzania had never ratified the treaty","Ritual masks aren't cultural property","The mask wasn't inventoried"],
+ w:["Not the reason.","Masks are cultural property (ancestral spirits).","Not the reason given."],
+ e:"Switzerland accepted the Convention only in 2003 and it isn't retroactive. Instead the UNESCO Intergovernmental Committee for Promoting the Return of Cultural Property mediated, and the museum returned it in 2010. Lesson: DIPLOMACY can work where LAW can't."},
+{l:12,t:"mc",q:"British Museum thefts (2023): roughly…",
+ o:["2,000 items over seven years","200 items over two years","20,000 items over ten years","2,000 items over one year"],
+ w:["Too few — about 2,000 items.", "Too many — about 2,000 items.", "Right number, but over seven years, not one."],
+ e:"About 2,000 items over SEVEN years; reported to the Art Loss Register; a staff member dismissed. Dr Ittai Gradel had warned two years earlier and was dismissed — undermining the 'safe keeper' argument against restitution."},
+{l:12,t:"mc",q:"UN Security Council Resolution 2199 (2015) called for…",
+ o:["A ban on trade in property from Iraq and Syria","Rebuilding the damaged temples at Palmyra","Delisting Syria's World Heritage sites","Founding a Syrian Blue Shield committee"],
+ w:["The resolution was about trade, not rebuilding.", "No Syrian sites were delisted.", "The resolution didn't set up Blue Shield committees."],
+ e:"Res. 2199: BAN on trade in cultural property from IRAQ and SYRIA, targeting IS financing. Most looted antiquities are still not restituted."},
+{l:12,t:"mc",q:"IS's 'institutionalised looting' worked by…",
+ o:["Licensing looters who paid a 'tax'","Selling museum objects at auction","Hiring archaeologists to excavate","Smuggling objects only through Turkey"],
+ w:["IS taxed looters digging sites, not museum sales.", "IS used professional looters, not archaeologists.", "Trafficking via LEBANON was named, not just Turkey."],
+ e:"IS encouraged professional looters with heavy machinery who paid a 'TAX' and held 'PERMITS'; sellers linked to foreign dealers at borders; trafficking via Lebanon is organised crime. Palmyra was captured in 2015 (Lion of al-Lat damaged)."},
+{l:12,t:"mc",q:"How did the USA implement the 1970 Convention?",
+ o:["Cultural Property Implementation Act 1983","Native American Graves Act (NAGPRA) 1990","Safeguard Tribal Objects (STOP) Act 2019","Lieber Code on cultural property 1863"],
+ w:["About Native remains, not the 1970 Convention.","About exporting Native items abroad.","A wartime code."],
+ e:"CPIA 1983 bars import of inventoried property stolen from an institution after 1983 — showing each State must write the Convention into its own law."},
+{l:12,t:"fb",q:"The UNESCO 1970 Convention has ___ States Parties, meeting every 2 years.",a:["141"],
+ e:"141 States Parties, meeting every 2 years. Art. 3: import, export or transfer contrary to the Convention is illicit."},
+
+// ===== L13 El Nido & multicultural heritages =====
+{l:13,t:"mc",q:"Who presented the El Nido (Palawan) case study?",
+ o:["Helen Lewis and Victor Paz","Neil Carlin and Helen Lewis","Tadhg O'Keeffe and Victor Paz","Neil Carlin and Tadhg O'Keeffe"],
+ w:["Neil Carlin gave Public Archaeology, not El Nido.", "O'Keeffe gave multicultural heritages, not El Nido.", "Neither presented El Nido."],
+ e:"HELEN LEWIS and VICTOR PAZ — the Palawan Island Palaeohistoric Research Project (PIPRP), active since 2004 with 500+ collaborators."},
+{l:13,t:"fb",q:"'Territory of ___' was the 2021 theme of UNESCO Global Geoparks.",a:["resilience"],
+ e:"Territory of RESILIENCE: the capacity of communities and places to cope with adversity (pandemic, land speculation). Core idea for geoparks and ecomuseums."},
+{l:13,t:"mc",q:"What did the 5,712 visits to the Ille site (Mar 2020–Nov 2021) show?",
+ o:["Locals kept engaging with heritage","International tourism recovered quickly","Researchers kept excavating online","The site had to be closed"],
+ w:["Tourism had stopped during the pandemic.", "There was no 2020 field season.", "The site stayed open to locals — that's the point."],
+ e:"Even with tourism stopped and no field season, LOCAL visitors kept using the Ille site — local engagement with heritage persists. Dewil Valley and Sibaltan museums also kept going."},
+{l:13,t:"mc",q:"The Dewil Valley heritage landscape approach uses two zones:",
+ o:["Core Conservation and Field Economic","Core area and outer buffer zone","Special and enhanced protection","Strict reserve zone and tourism zone"],
+ w:["Core and buffer zones are the Bru na Boinne system.", "Special/Enhanced protection are Hague 1954/1999 terms.", "Not the terms — they're CCZ and FEZ."],
+ e:"CORE CONSERVATION ZONE (CCZ) and FIELD ECONOMIC ZONE (FEZ). The Ibajay Barangay council adopted it; it still needs an ordinance and municipal/provincial adoption."},
+{l:13,t:"mc",q:"Key message of the El Nido lecture:",
+ o:["'Stop retreating into the ivory tower'","'Monuments have no voice; they need yours'","'We are all heritage experts by being human'","'Heritage is everywhere and for everyone'"],
+ w:["That's the slogan from Lecture 2.", "That's a Faro Convention principle (Lecture 6).", "That's Faro too (Lecture 6)."],
+ e:"'STOP RETREATING INTO THE IVORY TOWER': archaeology must be social and keep active community links — e.g. online museums/tours, online teaching, asking communities what they need."},
+{l:13,t:"tf",q:"Sibaltan built a tourism industry it controls, while Dewil villagers were selling land to outsiders.",a:true,
+ e:"True — two contrasting responses to poverty. Other SDG issues raised: gender participation (few local women for digging), fossil fuel reliance, burning rubbish."},
+{l:13,t:"mc",q:"Seamus Heaney compared Tara to…",
+ o:["Delphi for Greeks, Stonehenge for English","Petra for Jordanians, Giza for Egyptians","Rome for Italians, Paris for the French","Athens for Greeks, Bath for the English"],
+ w:["Heaney named Delphi and Stonehenge, not Petra or Giza.", "Heaney named Delphi and Stonehenge, not Rome or Paris.", "He chose Delphi (not Athens) and Stonehenge (not Bath)."],
+ e:"Tara means to the Irish what DELPHI means to Greeks or STONEHENGE to the English — evoking dúchas (belonging, patrimony). Its traces are 'in the grass' — about origin and myth, not spectacle. Used to show national heritage narratives are selective."},
+{l:13,t:"mc",q:"What went wrong in O'Keeffe's 'New Dubliners' project?",
+ o:["No shared aims; silos; clashing language","Not enough funding for the fieldwork","Sites were looted before they were studied","Dublin City Council refused permission"],
+ w:["Funding wasn't the problem — communication was.", "Looting wasn't involved.", "Dublin City Council was a PARTNER, with a liaison on the team."],
+ e:"No COMMON AIMS; people drifted into SILOS; 'academy speak' vs 'community action speak'; outcome never addressed; the conversation was sealed off from those who mattered. Lesson: collaborative projects need shared aims AND community voices."}
+];
+
+
+// ---------- Auto-generated quick-fire (dates & terms) ----------
+const DATES = [
+ ["Athens Charter","1931"],["UNESCO founded","1945"],["UNESCO Hague Convention (cultural property in conflict)","1954"],
+ ["Nubia Campaign begins (Aswan High Dam)","1960"],["Venice Charter and ICOMOS founded","1964"],["UNESCO convention on illicit import/export of cultural property","1970"],["World Heritage Convention","1972"],
+ ["Declaration of Amsterdam","1975"],["Galapagos becomes the first World Heritage site","1978"],["Burra Charter","1979"],["Valletta Treaty / WH cultural landscapes recognised","1992"],
+ ["Nara Document on Authenticity","1994"],["Underwater Cultural Heritage Convention","2001"],["Intangible Cultural Heritage Convention","2003"],
+ ["ICOMOS Ename Charter","2008"],["Lieber Code","1863"],["Roerich Pact (Banner of Peace)","1936"],["Iowa law protecting Native American graves","1976"],
+ ["NAGPRA","1990"],["UNIDROIT Convention","1995"],["Kennewick Man found","1996"],["Second Protocol to the 1954 Hague Convention","1999"],["Faro Convention / Mostar inscribed","2005"],
+ ["UN 2030 Agenda and 17 SDGs / Global Geoparks / UNSC Res. 2199","2015"],["Nicosia Convention","2017"],["WH Climate Action Policy / Mourne Gullion Strangford Geopark","2023"],["New ICOM Code of Ethics","2026"]
+];
+const YEAR = Object.fromEntries(DATES.map(([w,y])=>[y,w]));
+DATES.forEach(([what,yr])=>{
+  // distractors: nearby years from the list, so you can't eliminate by era
+  const others = DATES.map(d=>d[1]).filter(y=>y!==yr).sort((a,b)=>Math.abs(a-yr)-Math.abs(b-yr)).slice(0,5);
+  const ds = shuffle(others).slice(0,3);
+  Q.push({l:14,t:"mc",q:`What year: ${what}?`,o:[yr,...ds],w:ds.map(y=>`${y} was: ${YEAR[y]}.`),e:`${what} = ${yr}. Tip: link it to its neighbours on the timeline — ${ds.map(y=>y+' ('+YEAR[y]+')').join(', ')}.`});
+});
+const TERMS = [
+ ["Integrity","Wholeness, intactness and absence of threats"],["Authenticity","Being genuine, judged in its own cultural context"],
+ ["Preservation in situ","Keeping an asset in its original location as the first option"],["Serial site","One World Heritage property made of several separate components"],
+ ["Cultural landscape","Combined works of nature and humankind"],["CBPR","Projects where the public controls planning and keeps publishing rights"],
+ ["Dissonant heritage","Different groups holding conflicting stories about the same past"],["Grey market","Legal and illicit goods circulating together"],
+ ["Stewardship","Taking responsibility to safeguard the valuables of others"],["Best practice","A benchmark method with proven results that must be reviewed"],
+ ["Global Geopark","Geological heritage managed bottom-up with communities"],["Patrimony","Heritage as something inherited, raising who owns it"],
+ ["Indigenous archaeology","Archaeology that respects Indigenous knowledge and benefits communities"],["Blue Shield","The 1954 Convention's emblem and its founding committee"],
+ ["Territory of Resilience","A place or community coping with adversity"],["OUV","Significance so exceptional it transcends national borders"],
+ ["Military necessity","The condition under which damage to cultural property may be justified"],["Restitution","Undoing a wrongful act by returning stolen property"],
+ ["Repatriation","Return to a nation at the request of its government"],["Ecomuseum","A community museum of place, landscape and heritage"]
+];
+const DEF = Object.fromEntries(TERMS);
+TERMS.forEach(([term,def])=>{
+  const ds = shuffle(TERMS.filter(t=>t[0]!==term).map(t=>t[0])).slice(0,3);
+  Q.push({l:14,t:"mc",q:`Which term means: "${def}"?`,o:[term,...ds],w:ds.map(d=>`${d} means: ${DEF[d]}.`),e:`${term} = ${def}.`});
+});
+// definition-first version (pick the right definition)
+TERMS.forEach(([term,def])=>{
+  const ds = shuffle(TERMS.filter(t=>t[0]!==term)).slice(0,3);
+  Q.push({l:14,t:"mc",q:`What does "${term}" mean?`,o:[def,...ds.map(d=>d[1])],w:ds.map(d=>`That describes ${d[0]}.`),e:`${term} = ${def}.`});
+});
+
+// ---------- Engine ----------
+Q.forEach((q,i)=>q.id=i);
+let state=null, lastConfig=null, reviewFilter='all';
+
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function confetti(){const c=['#1f5c4a','#c8963e','#2d7660','#e3c27a','#c0392b'];for(let i=0;i<70;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=c[i%c.length];d.style.animationDuration=(1.8+Math.random()*1.8)+'s';d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a}
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+function lev(a,b){const m=a.length,n=b.length;const d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function fillOk(input,answers){const u=norm(input);if(!u)return false;return answers.some(a=>{const t=norm(a);if(u===t)return true;const tol=t.length>=9?2:t.length>=5?1:0;return lev(u,t)<=tol})}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+
+function buildHome(){
+  const g=document.getElementById('lecGrid');g.innerHTML='';
+  const COLS=['#1f5c4a','#2d6a8f','#8a5a2b','#6b4c8a','#3a7d44','#a0463c','#2f6f73','#7a6a2a','#5a4f8f','#2b7a9a','#8f3d5a','#6d5a3c','#3f6f52','#c8963e'];
+  document.getElementById('stQ').textContent=Q.length;
+  Object.entries(LECTURES).forEach(([n,t])=>{
+    const count=Q.filter(q=>q.l==n).length;
+    const best=store('arch_best_'+n);
+    const b=document.createElement('button');b.className='lec';b.style.setProperty('--c',COLS[n-1]);
+    b.innerHTML=`<span class="num">${n==14?'⚡':n}</span><span><b>${esc(t)}</b><small>${count} questions</small>${best!=null?`<span class="best">Best ${best}%</span>`:''}</span>`;
+    b.onclick=()=>startQuiz({key:n,title:(n==14?'':'Lecture '+n+': ')+t,ids:Q.filter(q=>q.l==n).map(q=>q.id)});
+    g.appendChild(b);
+  });
+  const ab=store('arch_best_all');
+}
+function startAll(){
+  const n=+document.getElementById('allCount').value;
+  startQuiz({key:'all',title:'All notes (mixed)',ids:shuffle(Q.map(q=>q.id)).slice(0,n)});
+}
+function startQuiz(cfg){
+  lastConfig=cfg;
+  const queue=shuffle(cfg.ids).map(id=>({id,again:false}));
+  state={cfg,queue,pos:0,first:{},answered:false,correctFirst:0,repeat:document.getElementById('repeatMissed').checked,optsCache:{}};
+  show('quiz');render();
+}
+function show(id){['home','quiz','results'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
+
+function render(){
+  const s=state;
+  if(s.pos>=s.queue.length)return finish();
+  const item=s.queue[s.pos],q=Q[item.id];
+  s.answered=false;
+  const total=s.cfg.ids.length,done=Object.keys(s.first).length;
+  document.getElementById('qTitle').textContent=s.cfg.title;
+  document.getElementById('qCount').textContent=`${Math.min(done+1,total)} / ${total}${s.queue.length>total?` (+${s.queue.length-s.pos-(total-done)} to redo)`:''}`;
+  document.getElementById('qBar').style.width=(done/total*100)+'%';
+  document.getElementById('liveScore').textContent=done?`First-try score: ${s.correctFirst}/${done}`:'';
+  const typeName={mc:'Multiple choice',fb:'Fill in the blank',tf:'True or false'}[q.t];
+  let h=`<span class="tag">${typeName}</span>${item.again?'<span class="tag again">Try again</span>':''}<span class="tag lt">${q.l==14?"Quick-fire":"Lecture "+q.l}</span>`;
+  if(q.t==='fb'){
+    h+=`<div class="q">${esc(q.q).replace('___','<span class="blank">&nbsp;</span>')}</div>
+    <div class="fill"><input type="text" id="fillIn" autocomplete="off" placeholder="Type the missing word…"><button class="btn primary" id="subBtn" onclick="answerFill()">Check</button></div>
+    <div class="hint"><a href="#" onclick="showHint();return false">Need a hint?</a> <span id="hintTxt"></span></div>`;
+  }else if(q.t==='tf'){
+    h+=`<div class="q">${esc(q.q)}</div>
+    <button class="opt" data-v="true" onclick="answerTF(true)"><span class="k">T</span>True</button>
+    <button class="opt" data-v="false" onclick="answerTF(false)"><span class="k">F</span>False</button>`;
+  }else{
+    if(!s.optsCache[q.id])s.optsCache[q.id]=shuffle(q.o);
+    h+=`<div class="q">${esc(q.q)}</div>`+s.optsCache[q.id].map((o,i)=>`<button class="opt" data-i="${i}" onclick="answerMC(${i})"><span class="k">${i+1}</span>${esc(o)}</button>`).join('');
+  }
+  h+=`<div id="fbBox"></div>`;
+  document.getElementById('qCard').innerHTML=h;
+  const fi=document.getElementById('fillIn');if(fi)fi.focus();
+}
+function showHint(){const q=Q[state.queue[state.pos].id];const a=q.a[0];document.getElementById('hintTxt').textContent=`Starts with "${a[0].toUpperCase()}", ${a.length} letters`}
+
+function whyWrong(q,text){ // reason a chosen mc option is wrong
+  if(q.t!=='mc'||!q.w)return '';const k=q.o.indexOf(text);return k>0?q.w[k-1]:'';}
+function othersHtml(q,skip){
+  if(q.t!=='mc'||!q.w)return '';
+  const items=q.o.slice(1).map((o,k)=>({o,r:q.w[k]})).filter(x=>x.o!==skip);
+  if(!items.length)return '';
+  return `<details class="others"><summary>Why the other options are wrong</summary><ul>${items.map(x=>`<li><b>${esc(x.o)}</b> — ${esc(x.r)}</li>`).join('')}</ul></details>`;
+}
+function record(ok,userText,correctText){
+  const s=state,item=s.queue[s.pos],q=Q[item.id];
+  s.answered=true;
+  if(!(q.id in s.first)){s.first[q.id]={ok,user:userText,correct:correctText};if(ok)s.correctFirst++;}
+  if(!ok&&s.repeat){const at=Math.min(s.pos+4,s.queue.length);s.queue.splice(at,0,{id:q.id,again:true})}
+  const ww=ok?'':whyWrong(q,userText);
+  let wrongPart='';
+  if(!ok){
+    wrongPart=`<div class="why bad"><div class="lbl">Why "${esc(userText)}" is wrong</div>${ww?esc(ww):(q.t==='fb'?`The missing word is <b>${esc(correctText)}</b>, not "${esc(userText)}".`:`The statement is <b>${esc(correctText)}</b>, not ${esc(userText)}.`)}</div>`;
+  }
+  const box=document.getElementById('fbBox');
+  box.innerHTML=`<div class="fb ${ok?'good':'bad'}"><div class="head">${ok?pick(['✓ Correct!','✓ Nailed it','✓ Spot on','✓ Exactly right']):'✗ Not quite'}</div>
+   ${ok?'':`<div class="ans">Correct answer: <b>${esc(correctText)}</b></div>`}
+   ${wrongPart}
+   <div class="why good"><div class="lbl">${ok?'Why this is right':'Why the correct answer is right'}</div>${esc(q.e)}</div>
+   ${othersHtml(q,ok?null:userText)}</div>
+   <div style="margin-top:14px;text-align:right"><button class="btn primary" id="nextBtn" onclick="next()">Next →</button></div>`;
+  document.getElementById('nextBtn').focus();
+}
+function answerMC(i){
+  if(state.answered)return;
+  const q=Q[state.queue[state.pos].id],opts=state.optsCache[q.id],correct=q.o[0],ok=opts[i]===correct;
+  document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(opts[j]===correct)b.classList.add('good');else if(j===i)b.classList.add('bad')});
+  record(ok,opts[i],correct);
+}
+function answerTF(v){
+  if(state.answered)return;
+  const q=Q[state.queue[state.pos].id],ok=v===q.a;
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const bv=b.dataset.v==='true';if(bv===q.a)b.classList.add('good');else if(bv===v)b.classList.add('bad')});
+  record(ok,v?'True':'False',q.a?'True':'False');
+}
+function answerFill(){
+  if(state.answered)return;
+  const q=Q[state.queue[state.pos].id],inp=document.getElementById('fillIn'),val=inp.value;
+  if(!val.trim()){inp.focus();return}
+  const ok=fillOk(val,q.a);inp.disabled=true;document.getElementById('subBtn').disabled=true;
+  inp.style.borderColor=ok?'var(--good)':'var(--bad)';
+  record(ok,val,q.a[0]);
+}
+function next(){state.pos++;render()}
+
+function finish(){
+  const s=state,ids=s.cfg.ids.filter(id=>id in s.first),total=ids.length;
+  const pct=total?Math.round(s.correctFirst/total*100):0;
+  if(total===s.cfg.ids.length&&!s.cfg.retry){const k='arch_best_'+s.cfg.key;const b=store(k);if(b==null||pct>b)store(k,pct)}
+  document.getElementById('rTitle').textContent=s.cfg.title;
+  document.getElementById('rScore').innerHTML=`${pct}%<small>${s.correctFirst} of ${total} first try</small>`;
+  const ring=document.getElementById('rRing');ring.style.setProperty('--rc',pct>=70?'var(--good)':pct>=50?'var(--gold)':'var(--bad)');ring.style.setProperty('--p',0);
+  let p=0;const tick=()=>{p=Math.min(pct,p+2);ring.style.setProperty('--p',p);if(p<pct)requestAnimationFrame(tick)};requestAnimationFrame(tick);
+  if(pct>=80)confetti();
+  document.getElementById('rMsg').textContent=`${pct}% right first time. `+(pct>=90?'Excellent — you know this well.':pct>=70?'Solid. Retry the misses to lock them in.':pct>=50?'Getting there — go through the wrong ones below, then retry them.':'Read the explanations below carefully, then retry the misses.');
+  const wrong=ids.filter(id=>!s.first[id].ok);
+  document.getElementById('retryBtn').style.display=wrong.length?'':'none';
+  document.getElementById('retryBtn').textContent=`Retry the ${wrong.length} I got wrong`;
+  reviewFilter='all';setFilter('all');
+  show('results');
+}
+function setFilter(f){
+  reviewFilter=f;
+  document.querySelectorAll('.filters .btn').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+  const s=state,ids=s.cfg.ids.filter(id=>id in s.first);
+  const list=ids.filter(id=>f==='all'||(f==='ok')===s.first[id].ok);
+  document.getElementById('rList').innerHTML=list.length?list.map((id,n)=>{
+    const q=Q[id],r=s.first[id];
+    return `<div class="rev ${r.ok?'ok':'no'}"><div class="rq">${r.ok?'✓':'✗'} ${esc(q.q)}</div>
+     <div class="ya ${r.ok?'ok':'no'}">Your answer: ${esc(r.user)}</div>
+     ${r.ok?'':`<div class="ca">Correct answer: ${esc(r.correct)}</div>`}
+     ${!r.ok&&whyWrong(q,r.user)?`<div class="rx"><b style="color:var(--bad)">Why yours was wrong:</b> ${esc(whyWrong(q,r.user))}</div>`:''}
+     <div class="rx"><b style="color:var(--good)">Why the answer is right:</b> ${esc(q.e)}</div></div>`}).join(''):'<p style="color:var(--muted)">Nothing here.</p>';
+}
+function retryWrong(){
+  const s=state,wrong=s.cfg.ids.filter(id=>id in s.first&&!s.first[id].ok);
+  startQuiz({key:s.cfg.key,title:s.cfg.title.replace(/ — retry$/,'')+' — retry',ids:wrong,retry:true});
+}
+function restart(){startQuiz({...lastConfig,ids:lastConfig.key==='all'?shuffle(Q.map(q=>q.id)).slice(0,lastConfig.ids.length):lastConfig.ids})}
+function goHome(){buildHome();show('home')}
+
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('quiz').classList.contains('hidden')||!state)return;
+  const q=Q[state.queue[state.pos]?.id];if(!q)return;
+  if(e.key==='Enter'){e.preventDefault();if(state.answered)next();else if(q.t==='fb')answerFill();return}
+  if(state.answered||e.target.tagName==='INPUT')return;
+  if(q.t==='mc'&&/^[1-4]$/.test(e.key))answerMC(+e.key-1);
+  if(q.t==='tf'){if(e.key.toLowerCase()==='t')answerTF(true);if(e.key.toLowerCase()==='f')answerTF(false)}
+});
+buildHome();
+</script>
+</body>
+</html>
